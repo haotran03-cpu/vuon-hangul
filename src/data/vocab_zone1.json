@@ -1,0 +1,1002 @@
+{
+  "zone": 1,
+  "zoneName": "Cánh đồng Sơ cấp",
+  "source": "Tiếng Hàn tổng hợp Sơ cấp 1 - Bài 1 đến Bài 6",
+  "tiers": {
+    "1": {
+      "name": "Hạt giống",
+      "desc": "Danh từ cơ bản, dễ nhớ",
+      "xpPerWord": 10
+    },
+    "2": {
+      "name": "Nảy mầm",
+      "desc": "Từ mở rộng / động từ cơ bản",
+      "xpPerWord": 15
+    },
+    "3": {
+      "name": "Thu hoạch",
+      "desc": "Cụm từ, động từ -하다, từ ghép",
+      "xpPerWord": 20
+    }
+  },
+  "topics": [
+    {
+      "topicId": "T1",
+      "ko": "소개",
+      "vi": "Giới thiệu",
+      "packs": [
+        {
+          "packId": "T1-P1",
+          "tier": 1,
+          "unlock": null,
+          "words": [
+            {
+              "id": "T1-001",
+              "ko": "저",
+              "rom": "jeo",
+              "vi": "tôi (khiêm tốn)",
+              "pos": "pronoun",
+              "ex": "저는 학생이에요.",
+              "exVi": "Tôi là sinh viên."
+            },
+            {
+              "id": "T1-002",
+              "ko": "이름",
+              "rom": "ireum",
+              "vi": "tên",
+              "pos": "noun",
+              "ex": "제 이름은 민수예요.",
+              "exVi": "Tên tôi là Minsu."
+            },
+            {
+              "id": "T1-003",
+              "ko": "사람",
+              "rom": "saram",
+              "vi": "người",
+              "pos": "noun",
+              "ex": "저 사람은 선생님이에요.",
+              "exVi": "Người kia là giáo viên."
+            },
+            {
+              "id": "T1-004",
+              "ko": "학생",
+              "rom": "haksaeng",
+              "vi": "học sinh, sinh viên",
+              "pos": "noun",
+              "ex": "우리 반에 학생이 많아요.",
+              "exVi": "Lớp chúng tôi có nhiều học sinh."
+            },
+            {
+              "id": "T1-005",
+              "ko": "선생님",
+              "rom": "seonsaengnim",
+              "vi": "giáo viên",
+              "pos": "noun",
+              "ex": "김 선생님은 한국 사람이에요.",
+              "exVi": "Thầy Kim là người Hàn Quốc."
+            }
+          ]
+        },
+        {
+          "packId": "T1-P2",
+          "tier": 2,
+          "unlock": "T1-P1",
+          "words": [
+            {
+              "id": "T1-006",
+              "ko": "나라",
+              "rom": "nara",
+              "vi": "đất nước",
+              "pos": "noun",
+              "ex": "어느 나라 사람이에요?",
+              "exVi": "Bạn là người nước nào?"
+            },
+            {
+              "id": "T1-007",
+              "ko": "베트남",
+              "rom": "beteunam",
+              "vi": "Việt Nam",
+              "pos": "noun",
+              "ex": "저는 베트남 사람이에요.",
+              "exVi": "Tôi là người Việt Nam."
+            },
+            {
+              "id": "T1-008",
+              "ko": "한국",
+              "rom": "hanguk",
+              "vi": "Hàn Quốc",
+              "pos": "noun",
+              "ex": "한국 음식이 맛있어요.",
+              "exVi": "Món ăn Hàn Quốc ngon."
+            },
+            {
+              "id": "T1-009",
+              "ko": "회사원",
+              "rom": "hoesawon",
+              "vi": "nhân viên công ty",
+              "pos": "noun",
+              "ex": "우리 아버지는 회사원이에요.",
+              "exVi": "Bố tôi là nhân viên công ty."
+            },
+            {
+              "id": "T1-010",
+              "ko": "의사",
+              "rom": "uisa",
+              "vi": "bác sĩ",
+              "pos": "noun",
+              "ex": "제 언니는 의사예요.",
+              "exVi": "Chị gái tôi là bác sĩ."
+            }
+          ]
+        },
+        {
+          "packId": "T1-P3",
+          "tier": 3,
+          "unlock": "T1-P2",
+          "words": [
+            {
+              "id": "T1-011",
+              "ko": "안녕하세요",
+              "rom": "annyeonghaseyo",
+              "vi": "xin chào",
+              "pos": "phrase",
+              "ex": "안녕하세요? 만나서 반갑습니다.",
+              "exVi": "Xin chào! Rất vui được gặp bạn."
+            },
+            {
+              "id": "T1-012",
+              "ko": "감사합니다",
+              "rom": "gamsahamnida",
+              "vi": "cảm ơn",
+              "pos": "phrase",
+              "ex": "도와주셔서 감사합니다.",
+              "exVi": "Cảm ơn vì đã giúp tôi."
+            },
+            {
+              "id": "T1-013",
+              "ko": "반갑습니다",
+              "rom": "bangapseumnida",
+              "vi": "rất vui được gặp",
+              "pos": "phrase",
+              "ex": "처음 뵙겠습니다. 반갑습니다.",
+              "exVi": "Lần đầu gặp mặt. Rất vui được gặp anh/chị."
+            },
+            {
+              "id": "T1-014",
+              "ko": "미안합니다",
+              "rom": "mianhamnida",
+              "vi": "xin lỗi",
+              "pos": "phrase",
+              "ex": "늦어서 미안합니다.",
+              "exVi": "Xin lỗi vì đã đến muộn."
+            },
+            {
+              "id": "T1-015",
+              "ko": "안녕히 가세요",
+              "rom": "annyeonghi gaseyo",
+              "vi": "tạm biệt (nói với người đi)",
+              "pos": "phrase",
+              "ex": "내일 봐요. 안녕히 가세요.",
+              "exVi": "Mai gặp nhé. Tạm biệt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "T2",
+      "ko": "학교",
+      "vi": "Trường học",
+      "packs": [
+        {
+          "packId": "T2-P1",
+          "tier": 1,
+          "unlock": "T1-P1",
+          "words": [
+            {
+              "id": "T2-001",
+              "ko": "학교",
+              "rom": "hakgyo",
+              "vi": "trường học",
+              "pos": "noun",
+              "ex": "저는 학교에 가요.",
+              "exVi": "Tôi đi đến trường."
+            },
+            {
+              "id": "T2-002",
+              "ko": "교실",
+              "rom": "gyosil",
+              "vi": "lớp học (phòng)",
+              "pos": "noun",
+              "ex": "교실이 아주 넓어요.",
+              "exVi": "Lớp học rất rộng."
+            },
+            {
+              "id": "T2-003",
+              "ko": "책",
+              "rom": "chaek",
+              "vi": "sách",
+              "pos": "noun",
+              "ex": "책을 읽어요.",
+              "exVi": "Tôi đọc sách."
+            },
+            {
+              "id": "T2-004",
+              "ko": "책상",
+              "rom": "chaeksang",
+              "vi": "bàn học",
+              "pos": "noun",
+              "ex": "책상 위에 책이 있어요.",
+              "exVi": "Trên bàn có quyển sách."
+            },
+            {
+              "id": "T2-005",
+              "ko": "의자",
+              "rom": "uija",
+              "vi": "ghế",
+              "pos": "noun",
+              "ex": "의자에 앉으세요.",
+              "exVi": "Mời bạn ngồi xuống ghế."
+            }
+          ]
+        },
+        {
+          "packId": "T2-P2",
+          "tier": 2,
+          "unlock": "T2-P1",
+          "words": [
+            {
+              "id": "T2-006",
+              "ko": "가방",
+              "rom": "gabang",
+              "vi": "cặp, túi xách",
+              "pos": "noun",
+              "ex": "가방이 무거워요.",
+              "exVi": "Cái cặp nặng."
+            },
+            {
+              "id": "T2-007",
+              "ko": "연필",
+              "rom": "yeonpil",
+              "vi": "bút chì",
+              "pos": "noun",
+              "ex": "연필이 있어요?",
+              "exVi": "Bạn có bút chì không?"
+            },
+            {
+              "id": "T2-008",
+              "ko": "공책",
+              "rom": "gongchaek",
+              "vi": "vở",
+              "pos": "noun",
+              "ex": "공책에 이름을 써요.",
+              "exVi": "Tôi viết tên vào vở."
+            },
+            {
+              "id": "T2-009",
+              "ko": "시계",
+              "rom": "sigye",
+              "vi": "đồng hồ",
+              "pos": "noun",
+              "ex": "시계가 어디에 있어요?",
+              "exVi": "Đồng hồ ở đâu?"
+            },
+            {
+              "id": "T2-010",
+              "ko": "컴퓨터",
+              "rom": "keompyuteo",
+              "vi": "máy tính",
+              "pos": "noun",
+              "ex": "컴퓨터로 숙제를 해요.",
+              "exVi": "Tôi làm bài tập bằng máy tính."
+            }
+          ]
+        },
+        {
+          "packId": "T2-P3",
+          "tier": 3,
+          "unlock": "T2-P2",
+          "words": [
+            {
+              "id": "T2-011",
+              "ko": "도서관",
+              "rom": "doseogwan",
+              "vi": "thư viện",
+              "pos": "noun",
+              "ex": "도서관에서 공부해요.",
+              "exVi": "Tôi học ở thư viện."
+            },
+            {
+              "id": "T2-012",
+              "ko": "식당",
+              "rom": "sikdang",
+              "vi": "nhà ăn, quán ăn",
+              "pos": "noun",
+              "ex": "학교 식당에서 밥을 먹어요.",
+              "exVi": "Tôi ăn cơm ở nhà ăn của trường."
+            },
+            {
+              "id": "T2-013",
+              "ko": "화장실",
+              "rom": "hwajangsil",
+              "vi": "nhà vệ sinh",
+              "pos": "noun",
+              "ex": "화장실이 어디예요?",
+              "exVi": "Nhà vệ sinh ở đâu?"
+            },
+            {
+              "id": "T2-014",
+              "ko": "사무실",
+              "rom": "samusil",
+              "vi": "văn phòng",
+              "pos": "noun",
+              "ex": "선생님은 사무실에 계세요.",
+              "exVi": "Thầy giáo đang ở văn phòng."
+            },
+            {
+              "id": "T2-015",
+              "ko": "기숙사",
+              "rom": "gisuksa",
+              "vi": "ký túc xá",
+              "pos": "noun",
+              "ex": "저는 기숙사에 살아요.",
+              "exVi": "Tôi sống ở ký túc xá."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "T3",
+      "ko": "일상생활",
+      "vi": "Sinh hoạt hằng ngày",
+      "packs": [
+        {
+          "packId": "T3-P1",
+          "tier": 1,
+          "unlock": "T2-P1",
+          "words": [
+            {
+              "id": "T3-001",
+              "ko": "밥",
+              "rom": "bap",
+              "vi": "cơm",
+              "pos": "noun",
+              "ex": "밥을 먹어요.",
+              "exVi": "Tôi ăn cơm."
+            },
+            {
+              "id": "T3-002",
+              "ko": "물",
+              "rom": "mul",
+              "vi": "nước",
+              "pos": "noun",
+              "ex": "물을 마셔요.",
+              "exVi": "Tôi uống nước."
+            },
+            {
+              "id": "T3-003",
+              "ko": "커피",
+              "rom": "keopi",
+              "vi": "cà phê",
+              "pos": "noun",
+              "ex": "아침에 커피를 마셔요.",
+              "exVi": "Tôi uống cà phê vào buổi sáng."
+            },
+            {
+              "id": "T3-004",
+              "ko": "빵",
+              "rom": "ppang",
+              "vi": "bánh mì",
+              "pos": "noun",
+              "ex": "빵이 맛있어요.",
+              "exVi": "Bánh mì ngon."
+            },
+            {
+              "id": "T3-005",
+              "ko": "우유",
+              "rom": "uyu",
+              "vi": "sữa",
+              "pos": "noun",
+              "ex": "저는 우유를 좋아해요.",
+              "exVi": "Tôi thích sữa."
+            }
+          ]
+        },
+        {
+          "packId": "T3-P2",
+          "tier": 2,
+          "unlock": "T3-P1",
+          "words": [
+            {
+              "id": "T3-006",
+              "ko": "먹다",
+              "rom": "meokda",
+              "vi": "ăn",
+              "pos": "verb",
+              "ex": "같이 점심을 먹어요.",
+              "exVi": "Cùng ăn trưa nhé."
+            },
+            {
+              "id": "T3-007",
+              "ko": "마시다",
+              "rom": "masida",
+              "vi": "uống",
+              "pos": "verb",
+              "ex": "주스를 마시고 싶어요.",
+              "exVi": "Tôi muốn uống nước ép."
+            },
+            {
+              "id": "T3-008",
+              "ko": "자다",
+              "rom": "jada",
+              "vi": "ngủ",
+              "pos": "verb",
+              "ex": "밤 11시에 자요.",
+              "exVi": "Tôi ngủ lúc 11 giờ đêm."
+            },
+            {
+              "id": "T3-009",
+              "ko": "가다",
+              "rom": "gada",
+              "vi": "đi",
+              "pos": "verb",
+              "ex": "내일 시장에 가요.",
+              "exVi": "Ngày mai tôi đi chợ."
+            },
+            {
+              "id": "T3-010",
+              "ko": "오다",
+              "rom": "oda",
+              "vi": "đến",
+              "pos": "verb",
+              "ex": "친구가 집에 와요.",
+              "exVi": "Bạn tôi đến nhà."
+            }
+          ]
+        },
+        {
+          "packId": "T3-P3",
+          "tier": 3,
+          "unlock": "T3-P2",
+          "words": [
+            {
+              "id": "T3-011",
+              "ko": "보다",
+              "rom": "boda",
+              "vi": "xem, nhìn",
+              "pos": "verb",
+              "ex": "영화를 봐요.",
+              "exVi": "Tôi xem phim."
+            },
+            {
+              "id": "T3-012",
+              "ko": "읽다",
+              "rom": "ikda",
+              "vi": "đọc",
+              "pos": "verb",
+              "ex": "신문을 읽어요.",
+              "exVi": "Tôi đọc báo."
+            },
+            {
+              "id": "T3-013",
+              "ko": "공부하다",
+              "rom": "gongbuhada",
+              "vi": "học",
+              "pos": "verb",
+              "ex": "한국어를 공부해요.",
+              "exVi": "Tôi học tiếng Hàn."
+            },
+            {
+              "id": "T3-014",
+              "ko": "일하다",
+              "rom": "ilhada",
+              "vi": "làm việc",
+              "pos": "verb",
+              "ex": "형은 은행에서 일해요.",
+              "exVi": "Anh trai tôi làm việc ở ngân hàng."
+            },
+            {
+              "id": "T3-015",
+              "ko": "운동하다",
+              "rom": "undonghada",
+              "vi": "tập thể dục",
+              "pos": "verb",
+              "ex": "매일 아침 운동해요.",
+              "exVi": "Tôi tập thể dục mỗi sáng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "T4",
+      "ko": "날짜와 요일",
+      "vi": "Ngày và thứ",
+      "packs": [
+        {
+          "packId": "T4-P1",
+          "tier": 1,
+          "unlock": "T3-P1",
+          "words": [
+            {
+              "id": "T4-001",
+              "ko": "년",
+              "rom": "nyeon",
+              "vi": "năm",
+              "pos": "noun",
+              "ex": "2026년에 한국에 가요.",
+              "exVi": "Năm 2026 tôi đi Hàn Quốc."
+            },
+            {
+              "id": "T4-002",
+              "ko": "월",
+              "rom": "wol",
+              "vi": "tháng",
+              "pos": "noun",
+              "ex": "지금은 11월이에요.",
+              "exVi": "Bây giờ là tháng 11."
+            },
+            {
+              "id": "T4-003",
+              "ko": "일",
+              "rom": "il",
+              "vi": "ngày",
+              "pos": "noun",
+              "ex": "오늘은 22일이에요.",
+              "exVi": "Hôm nay là ngày 22."
+            },
+            {
+              "id": "T4-004",
+              "ko": "요일",
+              "rom": "yoil",
+              "vi": "thứ (trong tuần)",
+              "pos": "noun",
+              "ex": "오늘은 무슨 요일이에요?",
+              "exVi": "Hôm nay là thứ mấy?"
+            },
+            {
+              "id": "T4-005",
+              "ko": "생일",
+              "rom": "saengil",
+              "vi": "sinh nhật",
+              "pos": "noun",
+              "ex": "생일 축하해요!",
+              "exVi": "Chúc mừng sinh nhật!"
+            }
+          ]
+        },
+        {
+          "packId": "T4-P2",
+          "tier": 2,
+          "unlock": "T4-P1",
+          "words": [
+            {
+              "id": "T4-006",
+              "ko": "월요일",
+              "rom": "woryoil",
+              "vi": "thứ Hai",
+              "pos": "noun",
+              "ex": "월요일에 수업이 있어요.",
+              "exVi": "Thứ Hai tôi có tiết học."
+            },
+            {
+              "id": "T4-007",
+              "ko": "화요일",
+              "rom": "hwayoil",
+              "vi": "thứ Ba",
+              "pos": "noun",
+              "ex": "화요일에 친구를 만나요.",
+              "exVi": "Thứ Ba tôi gặp bạn."
+            },
+            {
+              "id": "T4-008",
+              "ko": "수요일",
+              "rom": "suyoil",
+              "vi": "thứ Tư",
+              "pos": "noun",
+              "ex": "수요일은 바빠요.",
+              "exVi": "Thứ Tư tôi bận."
+            },
+            {
+              "id": "T4-009",
+              "ko": "목요일",
+              "rom": "mogyoil",
+              "vi": "thứ Năm",
+              "pos": "noun",
+              "ex": "목요일에 시험이 있어요.",
+              "exVi": "Thứ Năm có bài kiểm tra."
+            },
+            {
+              "id": "T4-010",
+              "ko": "금요일",
+              "rom": "geumyoil",
+              "vi": "thứ Sáu",
+              "pos": "noun",
+              "ex": "금요일 저녁에 영화를 봐요.",
+              "exVi": "Tối thứ Sáu tôi xem phim."
+            }
+          ]
+        },
+        {
+          "packId": "T4-P3",
+          "tier": 3,
+          "unlock": "T4-P2",
+          "words": [
+            {
+              "id": "T4-011",
+              "ko": "토요일",
+              "rom": "toyoil",
+              "vi": "thứ Bảy",
+              "pos": "noun",
+              "ex": "토요일에 쉬어요.",
+              "exVi": "Thứ Bảy tôi nghỉ."
+            },
+            {
+              "id": "T4-012",
+              "ko": "일요일",
+              "rom": "iryoil",
+              "vi": "Chủ nhật",
+              "pos": "noun",
+              "ex": "일요일에 가족과 같이 밥을 먹어요.",
+              "exVi": "Chủ nhật tôi ăn cơm cùng gia đình."
+            },
+            {
+              "id": "T4-013",
+              "ko": "오늘",
+              "rom": "oneul",
+              "vi": "hôm nay",
+              "pos": "noun",
+              "ex": "오늘 날씨가 좋아요.",
+              "exVi": "Hôm nay trời đẹp."
+            },
+            {
+              "id": "T4-014",
+              "ko": "내일",
+              "rom": "naeil",
+              "vi": "ngày mai",
+              "pos": "noun",
+              "ex": "내일 만나요.",
+              "exVi": "Mai gặp nhé."
+            },
+            {
+              "id": "T4-015",
+              "ko": "어제",
+              "rom": "eoje",
+              "vi": "hôm qua",
+              "pos": "noun",
+              "ex": "어제 비가 왔어요.",
+              "exVi": "Hôm qua trời mưa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "T5",
+      "ko": "하루 일과",
+      "vi": "Công việc trong ngày",
+      "packs": [
+        {
+          "packId": "T5-P1",
+          "tier": 1,
+          "unlock": "T4-P1",
+          "words": [
+            {
+              "id": "T5-001",
+              "ko": "아침",
+              "rom": "achim",
+              "vi": "buổi sáng; bữa sáng",
+              "pos": "noun",
+              "ex": "아침을 먹었어요?",
+              "exVi": "Bạn ăn sáng chưa?"
+            },
+            {
+              "id": "T5-002",
+              "ko": "점심",
+              "rom": "jeomsim",
+              "vi": "buổi trưa; bữa trưa",
+              "pos": "noun",
+              "ex": "점심에 비빔밥을 먹어요.",
+              "exVi": "Bữa trưa tôi ăn bibimbap."
+            },
+            {
+              "id": "T5-003",
+              "ko": "저녁",
+              "rom": "jeonyeok",
+              "vi": "buổi tối; bữa tối",
+              "pos": "noun",
+              "ex": "저녁에 집에 있어요.",
+              "exVi": "Buổi tối tôi ở nhà."
+            },
+            {
+              "id": "T5-004",
+              "ko": "밤",
+              "rom": "bam",
+              "vi": "ban đêm",
+              "pos": "noun",
+              "ex": "밤에 별이 많아요.",
+              "exVi": "Ban đêm có nhiều sao."
+            },
+            {
+              "id": "T5-005",
+              "ko": "시",
+              "rom": "si",
+              "vi": "giờ",
+              "pos": "noun",
+              "ex": "지금 몇 시예요?",
+              "exVi": "Bây giờ là mấy giờ?"
+            }
+          ]
+        },
+        {
+          "packId": "T5-P2",
+          "tier": 2,
+          "unlock": "T5-P1",
+          "words": [
+            {
+              "id": "T5-006",
+              "ko": "일어나다",
+              "rom": "ireonada",
+              "vi": "thức dậy",
+              "pos": "verb",
+              "ex": "아침 7시에 일어나요.",
+              "exVi": "Tôi thức dậy lúc 7 giờ sáng."
+            },
+            {
+              "id": "T5-007",
+              "ko": "씻다",
+              "rom": "ssitda",
+              "vi": "rửa, tắm rửa",
+              "pos": "verb",
+              "ex": "손을 씻어요.",
+              "exVi": "Tôi rửa tay."
+            },
+            {
+              "id": "T5-008",
+              "ko": "세수하다",
+              "rom": "sesuhada",
+              "vi": "rửa mặt",
+              "pos": "verb",
+              "ex": "일어나서 세수해요.",
+              "exVi": "Thức dậy rồi tôi rửa mặt."
+            },
+            {
+              "id": "T5-009",
+              "ko": "출근하다",
+              "rom": "chulgeunhada",
+              "vi": "đi làm",
+              "pos": "verb",
+              "ex": "아버지는 8시에 출근해요.",
+              "exVi": "Bố tôi đi làm lúc 8 giờ."
+            },
+            {
+              "id": "T5-010",
+              "ko": "퇴근하다",
+              "rom": "toegeunhada",
+              "vi": "tan làm",
+              "pos": "verb",
+              "ex": "저는 6시에 퇴근해요.",
+              "exVi": "Tôi tan làm lúc 6 giờ."
+            }
+          ]
+        },
+        {
+          "packId": "T5-P3",
+          "tier": 3,
+          "unlock": "T5-P2",
+          "words": [
+            {
+              "id": "T5-011",
+              "ko": "분",
+              "rom": "bun",
+              "vi": "phút",
+              "pos": "noun",
+              "ex": "10분 후에 출발해요.",
+              "exVi": "10 phút nữa chúng ta xuất phát."
+            },
+            {
+              "id": "T5-012",
+              "ko": "반",
+              "rom": "ban",
+              "vi": "rưỡi (nửa giờ)",
+              "pos": "noun",
+              "ex": "지금 세 시 반이에요.",
+              "exVi": "Bây giờ là 3 giờ rưỡi."
+            },
+            {
+              "id": "T5-013",
+              "ko": "오전",
+              "rom": "ojeon",
+              "vi": "buổi sáng (AM)",
+              "pos": "noun",
+              "ex": "오전 9시에 수업이 시작해요.",
+              "exVi": "Tiết học bắt đầu lúc 9 giờ sáng."
+            },
+            {
+              "id": "T5-014",
+              "ko": "오후",
+              "rom": "ohu",
+              "vi": "buổi chiều (PM)",
+              "pos": "noun",
+              "ex": "오후에 도서관에 가요.",
+              "exVi": "Buổi chiều tôi đi thư viện."
+            },
+            {
+              "id": "T5-015",
+              "ko": "수업",
+              "rom": "sueop",
+              "vi": "giờ học, tiết học",
+              "pos": "noun",
+              "ex": "수업이 끝났어요.",
+              "exVi": "Tiết học đã kết thúc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "T6",
+      "ko": "주말",
+      "vi": "Cuối tuần",
+      "packs": [
+        {
+          "packId": "T6-P1",
+          "tier": 1,
+          "unlock": "T5-P1",
+          "words": [
+            {
+              "id": "T6-001",
+              "ko": "주말",
+              "rom": "jumal",
+              "vi": "cuối tuần",
+              "pos": "noun",
+              "ex": "주말에 뭐 해요?",
+              "exVi": "Cuối tuần bạn làm gì?"
+            },
+            {
+              "id": "T6-002",
+              "ko": "친구",
+              "rom": "chingu",
+              "vi": "bạn bè",
+              "pos": "noun",
+              "ex": "친구하고 같이 놀아요.",
+              "exVi": "Tôi chơi cùng bạn."
+            },
+            {
+              "id": "T6-003",
+              "ko": "집",
+              "rom": "jip",
+              "vi": "nhà",
+              "pos": "noun",
+              "ex": "집에서 쉬어요.",
+              "exVi": "Tôi nghỉ ngơi ở nhà."
+            },
+            {
+              "id": "T6-004",
+              "ko": "공원",
+              "rom": "gongwon",
+              "vi": "công viên",
+              "pos": "noun",
+              "ex": "공원에서 산책해요.",
+              "exVi": "Tôi đi dạo ở công viên."
+            },
+            {
+              "id": "T6-005",
+              "ko": "시장",
+              "rom": "sijang",
+              "vi": "chợ",
+              "pos": "noun",
+              "ex": "시장에서 과일을 사요.",
+              "exVi": "Tôi mua trái cây ở chợ."
+            }
+          ]
+        },
+        {
+          "packId": "T6-P2",
+          "tier": 2,
+          "unlock": "T6-P1",
+          "words": [
+            {
+              "id": "T6-006",
+              "ko": "만나다",
+              "rom": "mannada",
+              "vi": "gặp",
+              "pos": "verb",
+              "ex": "주말에 친구를 만나요.",
+              "exVi": "Cuối tuần tôi gặp bạn."
+            },
+            {
+              "id": "T6-007",
+              "ko": "쉬다",
+              "rom": "swida",
+              "vi": "nghỉ ngơi",
+              "pos": "verb",
+              "ex": "일요일에는 집에서 쉬어요.",
+              "exVi": "Chủ nhật tôi nghỉ ở nhà."
+            },
+            {
+              "id": "T6-008",
+              "ko": "놀다",
+              "rom": "nolda",
+              "vi": "chơi",
+              "pos": "verb",
+              "ex": "아이들이 공원에서 놀아요.",
+              "exVi": "Bọn trẻ chơi ở công viên."
+            },
+            {
+              "id": "T6-009",
+              "ko": "사다",
+              "rom": "sada",
+              "vi": "mua",
+              "pos": "verb",
+              "ex": "옷을 사고 싶어요.",
+              "exVi": "Tôi muốn mua quần áo."
+            },
+            {
+              "id": "T6-010",
+              "ko": "청소하다",
+              "rom": "cheongsohada",
+              "vi": "dọn dẹp",
+              "pos": "verb",
+              "ex": "토요일에 방을 청소해요.",
+              "exVi": "Thứ Bảy tôi dọn phòng."
+            }
+          ]
+        },
+        {
+          "packId": "T6-P3",
+          "tier": 3,
+          "unlock": "T6-P2",
+          "words": [
+            {
+              "id": "T6-011",
+              "ko": "등산하다",
+              "rom": "deungsanhada",
+              "vi": "leo núi",
+              "pos": "verb",
+              "ex": "주말에 친구와 등산해요.",
+              "exVi": "Cuối tuần tôi leo núi cùng bạn."
+            },
+            {
+              "id": "T6-012",
+              "ko": "쇼핑하다",
+              "rom": "syopinghada",
+              "vi": "mua sắm",
+              "pos": "verb",
+              "ex": "백화점에서 쇼핑해요.",
+              "exVi": "Tôi mua sắm ở trung tâm thương mại."
+            },
+            {
+              "id": "T6-013",
+              "ko": "여행하다",
+              "rom": "yeohaenghada",
+              "vi": "đi du lịch",
+              "pos": "verb",
+              "ex": "제주도를 여행하고 싶어요.",
+              "exVi": "Tôi muốn du lịch đảo Jeju."
+            },
+            {
+              "id": "T6-014",
+              "ko": "산책하다",
+              "rom": "sanchaekhada",
+              "vi": "đi dạo",
+              "pos": "verb",
+              "ex": "저녁에 강아지와 산책해요.",
+              "exVi": "Buổi tối tôi đi dạo với cún."
+            },
+            {
+              "id": "T6-015",
+              "ko": "요리하다",
+              "rom": "yorihada",
+              "vi": "nấu ăn",
+              "pos": "verb",
+              "ex": "엄마가 부엌에서 요리해요.",
+              "exVi": "Mẹ nấu ăn trong bếp."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
