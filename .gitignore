@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# File ghi chú mật khẩu riêng tư – không đưa lên GitHub
+notepass
+.env
