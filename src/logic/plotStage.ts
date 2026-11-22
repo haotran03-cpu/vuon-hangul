@@ -1,5 +1,6 @@
 import { getPack, PACKS, type Pack } from "../data/words";
-import type { Crop, SaveData } from "./gameState";
+import { plotPrice } from "./config";
+import { zoneOfPlot, type Crop, type SaveData } from "./gameState";
 import { statusOf } from "./srs";
 
 export type GrowStage = "seed" | "sprout" | "young" | "ready";
@@ -20,14 +21,25 @@ export function timeLeft(crop: Crop, now = Date.now()) {
 export const learnedCount = (s: SaveData, pack: Pack) =>
   pack.words.filter(w => s.words[w.id]).length;
 
-// Gói mở khi: không cần điều kiện, hoặc đã thu hoạch đủ mọi từ của gói điều kiện.
+export const zoneOpen = (s: SaveData, zone: number) => s.zones.includes(zone);
+
+// Gói mở khi khu của gói đã mở, và:
+//  - Cấp 1 của mọi chủ đề: mở sẵn (để người mới có nhiều lựa chọn ngay từ đầu);
+//  - Cấp 2, 3: học xong gói điều kiện (trường "unlock" trong file từ vựng).
 export function isUnlocked(s: SaveData, pack: Pack) {
-  if (!pack.unlock) return true;
+  if (!zoneOpen(s, pack.zone)) return false;
+  if (!pack.unlock || pack.tier === 1) return true;
   const req = getPack(pack.unlock);
-  return learnedCount(s, req) === req.words.length;
+  return !!req && learnedCount(s, req) === req.words.length;
 }
 
 export const unlockedPacks = (s: SaveData) => PACKS.filter(p => isUnlocked(s, p));
+
+// Giá mua ô đất tính theo số ô đã có TRONG CÙNG KHU (mỗi khu một bảng giá riêng).
+export function plotPriceFor(s: SaveData, plotId: number) {
+  const zone = zoneOfPlot(plotId);
+  return plotPrice(s.plots.filter(p => p.owned && zoneOfPlot(p.id) === zone).length);
+}
 
 export function dueWordIds(s: SaveData, now = Date.now()) {
   return Object.entries(s.words)

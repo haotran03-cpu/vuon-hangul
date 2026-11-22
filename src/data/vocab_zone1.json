@@ -4,17 +4,17 @@
   "source": "Tiếng Hàn tổng hợp Sơ cấp 1 - Bài 1 đến Bài 6",
   "tiers": {
     "1": {
-      "name": "Hạt giống",
+      "name": "Cấp 1 · Cơ bản",
       "desc": "Danh từ cơ bản, dễ nhớ",
       "xpPerWord": 10
     },
     "2": {
-      "name": "Nảy mầm",
+      "name": "Cấp 2 · Mở rộng",
       "desc": "Từ mở rộng / động từ cơ bản",
       "xpPerWord": 15
     },
     "3": {
-      "name": "Thu hoạch",
+      "name": "Cấp 3 · Nâng cao",
       "desc": "Cụm từ, động từ -하다, từ ghép",
       "xpPerWord": 20
     }
@@ -64,7 +64,8 @@
               "vi": "học sinh, sinh viên",
               "pos": "noun",
               "ex": "우리 반에 학생이 많아요.",
-              "exVi": "Lớp chúng tôi có nhiều học sinh."
+              "exVi": "Lớp chúng tôi có nhiều học sinh.",
+              "pron": "학쌩"
             },
             {
               "id": "T1-005",
@@ -150,7 +151,8 @@
               "vi": "cảm ơn",
               "pos": "phrase",
               "ex": "도와주셔서 감사합니다.",
-              "exVi": "Cảm ơn vì đã giúp tôi."
+              "exVi": "Cảm ơn vì đã giúp tôi.",
+              "pron": "감사함니다"
             },
             {
               "id": "T1-013",
@@ -159,7 +161,8 @@
               "vi": "rất vui được gặp",
               "pos": "phrase",
               "ex": "처음 뵙겠습니다. 반갑습니다.",
-              "exVi": "Lần đầu gặp mặt. Rất vui được gặp anh/chị."
+              "exVi": "Lần đầu gặp mặt. Rất vui được gặp anh/chị.",
+              "pron": "반갑씀니다"
             },
             {
               "id": "T1-014",
@@ -168,7 +171,8 @@
               "vi": "xin lỗi",
               "pos": "phrase",
               "ex": "늦어서 미안합니다.",
-              "exVi": "Xin lỗi vì đã đến muộn."
+              "exVi": "Xin lỗi vì đã đến muộn.",
+              "pron": "미안함니다"
             },
             {
               "id": "T1-015",
@@ -200,7 +204,8 @@
               "vi": "trường học",
               "pos": "noun",
               "ex": "저는 학교에 가요.",
-              "exVi": "Tôi đi đến trường."
+              "exVi": "Tôi đi đến trường.",
+              "pron": "학꾜"
             },
             {
               "id": "T2-002",
@@ -227,7 +232,8 @@
               "vi": "bàn học",
               "pos": "noun",
               "ex": "책상 위에 책이 있어요.",
-              "exVi": "Trên bàn có quyển sách."
+              "exVi": "Trên bàn có quyển sách.",
+              "pron": "책쌍"
             },
             {
               "id": "T2-005",
@@ -313,7 +319,8 @@
               "vi": "nhà ăn, quán ăn",
               "pos": "noun",
               "ex": "학교 식당에서 밥을 먹어요.",
-              "exVi": "Tôi ăn cơm ở nhà ăn của trường."
+              "exVi": "Tôi ăn cơm ở nhà ăn của trường.",
+              "pron": "식땅"
             },
             {
               "id": "T2-013",
@@ -340,7 +347,8 @@
               "vi": "ký túc xá",
               "pos": "noun",
               "ex": "저는 기숙사에 살아요.",
-              "exVi": "Tôi sống ở ký túc xá."
+              "exVi": "Tôi sống ở ký túc xá.",
+              "pron": "기숙싸"
             }
           ]
         }
@@ -415,7 +423,8 @@
               "vi": "ăn",
               "pos": "verb",
               "ex": "같이 점심을 먹어요.",
-              "exVi": "Cùng ăn trưa nhé."
+              "exVi": "Cùng ăn trưa nhé.",
+              "pron": "먹따"
             },
             {
               "id": "T3-007",
@@ -476,7 +485,8 @@
               "vi": "đọc",
               "pos": "verb",
               "ex": "신문을 읽어요.",
-              "exVi": "Tôi đọc báo."
+              "exVi": "Tôi đọc báo.",
+              "pron": "익따"
             },
             {
               "id": "T3-013",
@@ -578,7 +588,8 @@
               "vi": "thứ Hai",
               "pos": "noun",
               "ex": "월요일에 수업이 있어요.",
-              "exVi": "Thứ Hai tôi có tiết học."
+              "exVi": "Thứ Hai tôi có tiết học.",
+              "pron": "워료일"
             },
             {
               "id": "T4-007",
@@ -605,7 +616,8 @@
               "vi": "thứ Năm",
               "pos": "noun",
               "ex": "목요일에 시험이 있어요.",
-              "exVi": "Thứ Năm có bài kiểm tra."
+              "exVi": "Thứ Năm có bài kiểm tra.",
+              "pron": "모교일"
             },
             {
               "id": "T4-010",
@@ -614,7 +626,8 @@
               "vi": "thứ Sáu",
               "pos": "noun",
               "ex": "금요일 저녁에 영화를 봐요.",
-              "exVi": "Tối thứ Sáu tôi xem phim."
+              "exVi": "Tối thứ Sáu tôi xem phim.",
+              "pron": "그묘일"
             }
           ]
         },
@@ -639,7 +652,8 @@
               "vi": "Chủ nhật",
               "pos": "noun",
               "ex": "일요일에 가족과 같이 밥을 먹어요.",
-              "exVi": "Chủ nhật tôi ăn cơm cùng gia đình."
+              "exVi": "Chủ nhật tôi ăn cơm cùng gia đình.",
+              "pron": "이료일"
             },
             {
               "id": "T4-013",
@@ -741,7 +755,8 @@
               "vi": "thức dậy",
               "pos": "verb",
               "ex": "아침 7시에 일어나요.",
-              "exVi": "Tôi thức dậy lúc 7 giờ sáng."
+              "exVi": "Tôi thức dậy lúc 7 giờ sáng.",
+              "pron": "이러나다"
             },
             {
               "id": "T5-007",
@@ -750,7 +765,8 @@
               "vi": "rửa, tắm rửa",
               "pos": "verb",
               "ex": "손을 씻어요.",
-              "exVi": "Tôi rửa tay."
+              "exVi": "Tôi rửa tay.",
+              "pron": "씯따"
             },
             {
               "id": "T5-008",
@@ -983,7 +999,8 @@
               "vi": "đi dạo",
               "pos": "verb",
               "ex": "저녁에 강아지와 산책해요.",
-              "exVi": "Buổi tối tôi đi dạo với cún."
+              "exVi": "Buổi tối tôi đi dạo với cún.",
+              "pron": "산채카다"
             },
             {
               "id": "T6-015",

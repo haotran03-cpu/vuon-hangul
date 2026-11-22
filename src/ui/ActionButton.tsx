@@ -1,8 +1,8 @@
 import type { Focus } from "../game/EventBus";
-import { plotPrice } from "../logic/config";
-import { growStage, timeLeft } from "../logic/plotStage";
+import { ANIMALS, PRODUCTS, ZONE_PRICE } from "../logic/config";
+import { growStage, plotPriceFor, timeLeft } from "../logic/plotStage";
 import { useGame } from "../logic/store";
-import { useNow } from "./common";
+import { fmtTime, useNow } from "./common";
 
 // Nút tròn vàng góc phải: đổi chữ theo vật đang đứng cạnh.
 export function ActionButton({ focus, onAct }: { focus: Focus; onAct: (f: NonNullable<Focus>) => void }) {
@@ -11,14 +11,27 @@ export function ActionButton({ focus, onAct }: { focus: Focus; onAct: (f: NonNul
   if (!focus) return null;
 
   let icon = "✋", label = "", disabled = false;
-  if (focus.kind === "shop") { icon = "🌱"; label = "Shop Hạt"; }
-  else if (focus.kind === "storage") { icon = "📚"; label = "Kho Từ"; }
-  else {
-    const plot = s.plots[focus.id];
-    if (!plot.owned) { icon = "🪙"; label = `Mua ${plotPrice(s.plots.filter(p => p.owned).length)}`; }
-    else if (!plot.crop) { icon = "🌰"; label = "Gieo"; }
-    else if (growStage(plot.crop, now) === "ready") { icon = "🧺"; label = "Thu hoạch"; }
-    else { icon = "⏳"; label = timeLeft(plot.crop, now); disabled = true; }
+  switch (focus.kind) {
+    case "shop": icon = "🌱"; label = "Shop Hạt"; break;
+    case "storage": icon = "📚"; label = "Kho Từ"; break;
+    case "jump": icon = "⛰️"; label = "Đồi Chữ"; break;
+    case "ranch": icon = "🐔"; label = "Mua vật nuôi"; break;
+    case "gate": icon = "🔓"; label = `Mở ${ZONE_PRICE[focus.zone]}`; break;
+    case "animal": {
+      const a = s.animals.find(x => x.id === focus.id);
+      if (!a) return null;
+      if (a.readyAt === null) { icon = "🌾"; label = "Cho ăn"; }
+      else if (now >= a.readyAt) { icon = PRODUCTS[ANIMALS[a.type].product].emoji; label = "Nhặt"; }
+      else { icon = "💤"; label = fmtTime(a.readyAt - now); disabled = true; }
+      break;
+    }
+    case "plot": {
+      const plot = s.plots[focus.id];
+      if (!plot.owned) { icon = "🪙"; label = `Mua ${plotPriceFor(s, focus.id)}`; }
+      else if (!plot.crop) { icon = "🌰"; label = "Gieo"; }
+      else if (growStage(plot.crop, now) === "ready") { icon = "🧺"; label = "Thu hoạch"; }
+      else { icon = "⏳"; label = timeLeft(plot.crop, now); disabled = true; }
+    }
   }
 
   return (

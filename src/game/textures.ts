@@ -16,6 +16,10 @@ const C: Record<string, number> = {
   e: 0x46b346, E: 0x2a7d2a,                // lá
   f: 0xf5c9a0, h: 0x6b3e1f, b: 0x3d7bd9, B: 0x2a5aa8, n: 0x3a3a5a,
   c: 0xfff3d6, u: 0xa5d8ff, m: 0xf7a1c4, v: 0x9b6bd6,
+  a: 0x5e3489,                             // tím đậm (cà tím)
+  i: 0xd2a96e, j: 0x9c7442,                // khoai tây
+  t: 0xf4f1e8, T: 0xd3cbb8,                // lông cừu
+  K: 0x262626,                             // đen (mặt cừu, đốm bò)
 };
 
 // Vẽ sprite từ "bản đồ ký tự": mỗi ký tự là 1 điểm ảnh, '.' là trong suốt.
@@ -166,6 +170,131 @@ const CORN = [
   ".......E........",
 ];
 
+
+const TOMATO = [
+  "", "",
+  ".......e........",
+  "......eEe.......",
+  ".....e.E.e......",
+  "....rrrErrr.....",
+  "...rrxrrrrrr....",
+  "...rxrrrrrrr....",
+  "...rrrrrrrrr....",
+  "...rrrrrrrrR....",
+  "....rrrrrrR.....",
+  ".....RRRRR......",
+];
+const CABBAGE = [
+  "", "", "",
+  ".....eeeeee.....",
+  "...eeGGeeGGee...",
+  "..eGGeeGGeeGGe..",
+  "..eGeGGGGGGeGe..",
+  "..eGeGEEEEGeGe..",
+  "..eGeGEGGEGeGe..",
+  "..eeGeGGGGeGee..",
+  "...eeGeeeeGee...",
+  "....eeeeeeee....",
+  ".....EEEEEE.....",
+];
+const PUMPKIN = [
+  "", "", "",
+  ".......EE.......",
+  "......E..e......",
+  "...oOoooooOo....",
+  "..oooOoooOooo...",
+  ".oooOooooOoooo..",
+  ".oooOooooOoooo..",
+  ".oooOooooOoooo..",
+  "..oooOoooOooo...",
+  "...OOOOOOOOO....",
+];
+const EGGPLANT = [
+  "", "",
+  "......eEe.......",
+  ".....eEEEe......",
+  "......vvv.......",
+  ".....vvvvv......",
+  "....vvvvvvv.....",
+  "....vvavvvv.....",
+  "....vvvvvva.....",
+  "....avvvvva.....",
+  ".....avvvva.....",
+  "......aaaa......",
+];
+const POTATO = [
+  "", "", "",
+  "....e..e..e.....",
+  "...eEe.eEe.eE...",
+  "....E...E..E....",
+  "..iiii....iii...",
+  ".iijiii..iijii..",
+  ".iiiiji..iiiii..",
+  ".iiiiii...iii...",
+  "..iiii..........",
+];
+const SUNFLOWER = [
+  "......yyy.......",
+  "....yyyyyyy.....",
+  "...yyhhhhhyy....",
+  "...yyhhhhhyy....",
+  "...yyhhhhhyy....",
+  "....yyyyyyy.....",
+  "......yyy.......",
+  ".......E........",
+  "....ee.E........",
+  "...eEeeE.ee.....",
+  ".......EeEe.....",
+  ".......E........",
+  ".......E........",
+];
+
+// Vật nuôi (nhìn ngang, quay mặt sang phải).
+const CHICKEN = [
+  "", "",
+  "........rr......",
+  ".......rxxx.....",
+  ".......xxKxo....",
+  ".......xxxxoo...",
+  "........xxx.....",
+  "..xx...xxxxx....",
+  "..xxxxxxxxxxx...",
+  "..xxxxxxxTxxx...",
+  "...xxxxxTTxxx...",
+  "...xxxxxxxxx....",
+  "....xxxxxxx.....",
+  "......o..o......",
+  "......o..o......",
+  ".....oo.oo......",
+];
+const SHEEP = [
+  "", "", "", "",
+  "..tttttttttt....",
+  ".ttttTtttttKK...",
+  ".ttttttttttKxK..",
+  ".tttTtttttKKKK..",
+  ".tttttttTttKK...",
+  ".tTttttttttt....",
+  "..tttttttttt....",
+  "...K..K..K..K...",
+  "...K..K..K..K...",
+];
+const COW = [
+  "", "", "",
+  "...........x..x.",
+  "...........xxxx.",
+  "..xxxxxxxxxxKxK.",
+  ".xKKxxxxKKxxxxx.",
+  ".xKKKxxxKKKxmmm.",
+  ".xxKxxxxxKxxmKm.",
+  ".xxxxxxxxxxxmmm.",
+  ".xxxxKKxxxxxx...",
+  "..xxxKKxxxxx....",
+  "...mm...........",
+  "...K.K....K.K...",
+  "...K.K....K.K...",
+];
+
 export function makeTextures(scene: Phaser.Scene) {
   // Cỏ: 3 biến thể để mặt đất không lặp lại đơn điệu.
   for (let v = 0; v < 3; v++) {
@@ -189,9 +318,32 @@ export function makeTextures(scene: Phaser.Scene) {
   fromMap(scene, "crop-seed", SEED.map(r => r || "................"));
   fromMap(scene, "crop-sprout", SPROUT.map(r => r || "................"));
   fromMap(scene, "crop-young", YOUNG.map(r => r || "................"));
-  fromMap(scene, "crop-ready-1", CARROT.map(r => r || "................"));
-  fromMap(scene, "crop-ready-2", STRAWBERRY.map(r => r || "................"));
-  fromMap(scene, "crop-ready-3", CORN.map(r => r || "................"));
+  // Cây chín: mỗi loại cây một hình, tên texture = "crop-" + id trong CROPS (config.ts).
+  const ripe: Record<string, string[]> = {
+    carrot: CARROT, strawberry: STRAWBERRY, corn: CORN, tomato: TOMATO, cabbage: CABBAGE,
+    pumpkin: PUMPKIN, eggplant: EGGPLANT, potato: POTATO, sunflower: SUNFLOWER,
+  };
+  for (const [id, rows] of Object.entries(ripe)) fromMap(scene, `crop-${id}`, rows.map(r => r || "................"));
+
+  // Vật nuôi + chủ chuồng trại (áo đỏ, quần jean).
+  fromMap(scene, "animal-chicken", CHICKEN.map(r => r || "................"));
+  fromMap(scene, "animal-sheep", SHEEP.map(r => r || "................"));
+  fromMap(scene, "animal-cow", COW.map(r => r || "................"));
+  fromMap(scene, "rancher", PLAYER, { h: "k", b: "r", B: "R", n: "b" });
+
+  // Chuồng (nhà kho đỏ nhỏ có cửa chữ X).
+  draw(scene, "barn", 30, 26, rect => {
+    for (let i = 0; i < 8; i++) { rect(11 - i, i, 8 + 2 * i, 1, "k"); if (i > 0) rect(12 - i, i, 6 + 2 * i, 1, "R"); }
+    rect(1, 8, 28, 18, "k"); rect(2, 8, 26, 17, "r");
+    rect(10, 13, 10, 12, "k"); rect(11, 14, 8, 11, "x");
+    for (let d = 0; d < 8; d++) { rect(11 + d, 14 + d * 1.3, 1, 1.3, "R"); rect(18 - d, 14 + d * 1.3, 1, 1.3, "R"); }
+    rect(4, 11, 4, 4, "k"); rect(5, 12, 2, 2, "y");
+    rect(22, 11, 4, 4, "k"); rect(23, 12, 2, 2, "y");
+  });
+  // Máng cỏ.
+  draw(scene, "trough", 16, 8, rect => {
+    rect(0, 2, 16, 6, "k"); rect(1, 3, 14, 4, "w"); rect(1, 2, 14, 2, "y"); rect(3, 1, 2, 2, "y"); rect(9, 1, 3, 2, "Y");
+  });
 
   // Hàng rào ngang.
   draw(scene, "fence", 16, 16, rect => {
@@ -242,4 +394,31 @@ export function makeTextures(scene: Phaser.Scene) {
     rect(1, 17, 30, 1, "W");
     [[4, "o"], [9, "y"], [14, "r"], [19, "e"], [24, "v"]].forEach(([x, c]) => rect(x as number, 15, 3, 2, c as string));
   });
+
+  // Cổng gỗ giữa hai khu (đóng).
+  draw(scene, "gate", 32, 16, rect => {
+    rect(0, 2, 3, 14, "k"); rect(1, 3, 1, 12, "W");
+    rect(29, 2, 3, 14, "k"); rect(30, 3, 1, 12, "W");
+    rect(3, 4, 26, 10, "k");
+    for (let x = 4; x < 28; x += 4) rect(x, 5, 3, 8, "w");
+    rect(3, 8, 26, 1, "W");
+    rect(14, 7, 4, 3, "y"); rect(15, 8, 2, 1, "Y"); // ổ khóa
+  });
+
+  // Đồi Chữ: quả đồi xanh có cờ và tảng đá khắc chữ 한.
+  draw(scene, "jumphill", 40, 30, rect => {
+    for (let i = 0; i < 14; i++) rect(14 - i, 10 + i, 12 + 2 * i, 1, i === 0 ? "k" : i % 4 === 0 ? "d" : "G");
+    rect(0, 24, 40, 6, "k"); rect(1, 24, 38, 5, "g");
+    rect(19, 0, 1, 11, "k");                  // cột cờ
+    rect(20, 1, 7, 4, "r"); rect(20, 4, 5, 1, "R");
+    rect(6, 18, 9, 8, "k"); rect(7, 19, 7, 6, "c"); // tảng đá
+    rect(8, 20, 1, 3, "k"); rect(9, 21, 2, 1, "k"); rect(12, 20, 1, 4, "k"); // nét chữ 한 đơn giản
+    [[26, 18, "y"], [31, 21, "m"], [24, 22, "x"]].forEach(([x, y, c]) => rect(x as number, y as number, 2, 2, c as string));
+  });
+
+  // Bướm (2 khung: cánh mở / khép) và hạt hiệu ứng.
+  draw(scene, "bfly0", 8, 6, rect => { rect(0, 0, 3, 4, "m"); rect(5, 0, 3, 4, "m"); rect(3, 1, 2, 5, "k"); });
+  draw(scene, "bfly1", 8, 6, rect => { rect(1, 1, 2, 3, "m"); rect(5, 1, 2, 3, "m"); rect(3, 1, 2, 5, "k"); });
+  draw(scene, "spark", 3, 3, rect => { rect(1, 0, 1, 3, "y"); rect(0, 1, 3, 1, "y"); });
+  draw(scene, "leaf", 3, 3, rect => { rect(0, 1, 2, 2, "e"); rect(1, 0, 2, 2, "G"); });
 }

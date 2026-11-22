@@ -1,13 +1,14 @@
 import { GROW_MS } from "../logic/config";
 import { getPack } from "../data/words";
+import { learnedCount } from "../logic/plotStage";
 import { useGame } from "../logic/store";
-import { CROP_EMOJI, Modal } from "./common";
+import { Modal } from "./common";
 
 export function SeedPicker({ onPick, onClose, onShop }: {
   onPick: (packId: string) => void; onClose: () => void; onShop: () => void;
 }) {
   const s = useGame();
-  const owned = Object.entries(s.seeds).filter(([, n]) => n > 0);
+  const owned = Object.entries(s.seeds).filter(([id, n]) => n > 0 && getPack(id));
 
   return (
     <Modal title="Chọn hạt để gieo" onClose={onClose}>
@@ -22,9 +23,10 @@ export function SeedPicker({ onPick, onClose, onShop }: {
             const p = getPack(packId);
             return (
               <button key={packId} className="seed-card" onClick={() => onPick(packId)}>
-                <span className="seed-emoji">{CROP_EMOJI[p.tier]}</span>
-                <b>{p.topicVi}</b>
-                <span className="muted">{p.tierName} · {GROW_MS[p.tier] / 60_000} phút</span>
+                <span className="seed-emoji">{p.crop.emoji}</span>
+                <b>{p.crop.name}</b>
+                <span className="muted small">{p.topicVi} <span className="stars">{p.stars}</span></span>
+                <span className="muted small">⏱ {GROW_MS[p.tier] / 1000}s · đã học {learnedCount(s, p)}/{p.words.length}</span>
                 <span className="tag">×{n}</span>
               </button>
             );

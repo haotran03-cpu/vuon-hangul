@@ -1,6 +1,8 @@
 # 🌱 Vườn Hangul – Học tiếng Hàn bằng nông trại
 
-Web game pixel: đi lại trên nông trại, **gieo hạt → chờ cây lớn → thu hoạch ra 1 từ tiếng Hàn mới**, rồi ôn trong **Kho Từ** theo hệ **Leitner 7 hộp**. Có đăng nhập (Supabase) để lưu tiến độ lên mạng, hoặc chơi thử ở chế độ khách.
+Web game pixel: đi lại trên nông trại, **gieo hạt (9 loại cây) → 30–90 giây → thu hoạch ra 3 từ tiếng Hàn**, rồi ôn trong **Kho Từ** theo hệ **Leitner 7 hộp**. Mỗi từ có phát âm chuẩn (cách đọc thực tế), câu ví dụ và nút mở **từ điển Naver**. Có đăng nhập (Supabase) để lưu tiến độ lên mạng, hoặc chơi thử ở chế độ khách.
+
+Tính năng khác: **chuồng trại** (gà/cừu/bò — cho ăn bằng câu đố 3 câu, đúng ≥2 thì ra trứng/len/sữa để bán), **nhiệm vụ hằng ngày** + cấp độ XP, ngày/đêm, âm thanh (tắt ở nút 🔊), **mini-game Đồi Chữ** (chạy nhảy kiểu Mario: đội khối ? → hiện nghĩa tiếng Việt → nhảy chạm đúng chữ Hangul; mất hết tim thì trả lời 1 câu ngữ pháp/từ vựng tiếng Hàn để hồi sinh, tối đa 2 lần — câu ngữ pháp nằm trong `src/data/grammar.ts`), mở **Khu 2** bằng 500 coin ở cổng phía nam.
 
 ## Chạy trên máy (VS Code)
 
@@ -11,7 +13,13 @@ npm run dev      # mở http://localhost:5173
 
 Điều khiển: phím mũi tên / WASD, joystick (điện thoại), hoặc chạm thẳng vào ô đất / quầy để nhân vật tự đi tới. Đứng cạnh vật thể rồi bấm **nút vàng** hoặc **Space**.
 
+Đồi Chữ: ← → để chạy, **Space** để nhảy (điện thoại có nút ◀ ▶ ⤒).
+
 Muốn test nhanh: sửa `GROW_MS` trong `src/logic/config.ts` để cây chín nhanh hơn.
+
+## Thêm từ vựng Khu 2
+
+Điền các chủ đề vào mảng `topics` trong `src/data/vocab_zone2.json`, cùng định dạng với `vocab_zone1.json` (mỗi từ: `ko`, `rom`, `vi`, `pos`, `ex`, `exVi`, có thể thêm `pron` nếu cách đọc khác chữ viết). Lưu lại là game tự nhận: hạt giống Khu 2 xuất hiện trong Shop và Đồi Mây dùng các từ đó.
 
 ## Bật đăng nhập (Supabase)
 
@@ -26,23 +34,25 @@ Chưa làm bước này thì game vẫn chạy ở **chế độ khách** (lưu 
 
 Lần đầu đăng nhập, tiến độ đang chơi ở chế độ khách sẽ được chuyển sang tài khoản.
 
-## Phát hành lên web (Vercel)
+## Phát hành lên web (Netlify)
 
 1. Đẩy code lên GitHub (VS Code → Source Control → *Publish to GitHub*). File `.env.local` **không** bị đẩy lên (đã có trong `.gitignore`).
-2. https://vercel.com → **Add New → Project** → chọn repo → mục **Environment Variables** thêm `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY` → **Deploy**.
-3. Copy domain Vercel (vd `vuon-hangul.vercel.app`), vào Supabase **Authentication → URL Configuration**: đặt *Site URL* = domain đó, thêm vào *Redirect URLs*.
+2. https://app.netlify.com → **Add new project → Import from GitHub** → chọn repo → thêm biến môi trường `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY` → **Deploy**. Mỗi lần *Commit + Sync* trong VS Code, Netlify tự build lại.
+3. Copy domain Netlify (vd `vuon-hangul.netlify.app`), vào Supabase **Authentication → URL Configuration**: đặt *Site URL* = domain đó, thêm vào *Redirect URLs*.
 4. Mở link trên điện thoại → *Thêm vào Màn hình chính* để cài như app (PWA).
 
 ## Cấu trúc thư mục
 
 | Thư mục / file | Vai trò |
 | --- | --- |
-| `src/data/vocab_zone1.json` | 90 từ, 6 chủ đề × 3 gói, có câu ví dụ |
+| `src/data/vocab_zone1.json`, `vocab_zone2.json` | Từ vựng Khu 1 (90 từ) và Khu 2 |
 | `src/data/words.ts` | Đọc JSON → danh sách gói/từ |
 | `src/logic/config.ts` | Mọi con số cân bằng game (thời gian lớn, giá, thưởng) |
 | `src/logic/srs.ts` | Leitner 7 hộp |
 | `src/logic/gameState.ts`, `store.ts`, `actions.ts` | Save game, kho trạng thái, hành động (gieo, thu hoạch, mua…) |
 | `src/logic/storage.ts` | Lưu trên máy / lưu Supabase |
-| `src/game/` | Phaser: bản đồ, nhân vật, ruộng, hình pixel vẽ bằng code |
+| `src/game/FarmScene.ts` | Nông trại: bản đồ, ruộng, chuồng trại, cổng khu |
+| `src/game/JumpScene.ts`, `levels.ts` | Mini-game Đồi Chữ và thiết kế màn |
+| `src/logic/quests.ts`, `sfx.ts` | Nhiệm vụ hằng ngày, âm thanh |
 | `src/ui/` | React: HUD, joystick, Shop Hạt, Kho Từ, ôn tập, đăng nhập |
 | `supabase/schema.sql` | Bảng `saves` + Row Level Security |

@@ -3,7 +3,7 @@ import { getPack, getWord } from "../data/words";
 import { MAX_BOX } from "../logic/config";
 import { STATUS_VI, statusOf, type WordStatus } from "../logic/srs";
 import { useGame } from "../logic/store";
-import { Modal, relativeDue, SpeakButton, useNow } from "./common";
+import { Modal, NaverLink, relativeDue, SpeakButton, useNow } from "./common";
 
 type Filter = "all" | WordStatus;
 const FILTERS: [Filter, string][] = [["all", "Tất cả"], ["due", "Tới hạn"], ["learning", "Đang nhớ"], ["mastered", "Thành thạo"]];
@@ -17,6 +17,7 @@ export function StorageModal({ onClose, onReview }: { onClose: () => void; onRev
   // Danh sách từ đã học, mới học xếp trên cùng.
   const items = useMemo(() =>
     Object.entries(s.words)
+      .filter(([id]) => getWord(id))           // bỏ qua từ đã bị xóa khỏi file từ vựng
       .map(([id, st]) => ({ word: getWord(id), st, status: statusOf(st, now) }))
       .sort((a, b) => b.st.learnedAt - a.st.learnedAt),
   [s.words, now]);
@@ -51,10 +52,12 @@ export function StorageModal({ onClose, onReview }: { onClose: () => void; onRev
             <div key={word.id} className="word-card">
               <div className="word-row">
                 <span className="ko mid">{word.ko}</span>
-                <span className="muted">[{word.rom}]</span>
-                <span className="tag green">{getPack(word.packId).tierName}</span>
+                {word.pron && <span className="ko pron">[{word.pron}]</span>}
+                <span className="muted">{word.rom}</span>
+                <span className="tag green">{getPack(word.packId).crop.emoji} {getPack(word.packId).stars}</span>
                 <span className={`tag status-${status}`}>{STATUS_VI[status]}</span>
                 <SpeakButton text={word.ko} small />
+                <NaverLink ko={word.ko} />
               </div>
               <div className="box-bar" title={`Hộp ${st.box}/${MAX_BOX}`}>
                 {Array.from({ length: MAX_BOX }, (_, i) => <span key={i} className={i < st.box ? "on" : ""} />)}

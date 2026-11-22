@@ -206,3 +206,79 @@
   .ko.big { font-size: 34px; }
   .tip { top: 96px; font-size: 13px; }
 }
+
+/* ===== Bổ sung: cấp độ, nhiệm vụ, Naver, chăn nuôi, màn nhảy ===== */
+.hud-left { display: flex; gap: 6px; flex-wrap: wrap; }
+.hud-chip.level { flex-direction: column; align-items: stretch; gap: 3px; padding: 3px 10px; }
+.xp-bar { display: block; height: 6px; min-width: 70px; background: #e5dccb; border-radius: 99px; overflow: hidden; }
+.xp-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #ffd43b, #ff9f1c); transition: width .4s; }
+.xp-bar.big { height: 12px; margin: 6px 0; }
+.level-card { text-align: center; background: #fff; border: 2px solid var(--wood); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
+.stars { color: #f0a500; letter-spacing: 1px; font-size: 0.9em; }
+.pron { color: #c2410c; font-weight: 800; }
+.naver {
+  display: inline-flex; align-items: center; gap: 2px; text-decoration: none; font-size: 12px; font-weight: 800;
+  color: #fff; background: #03c75a; border: 2px solid #028a3e; border-radius: 7px; padding: 2px 7px; white-space: nowrap;
+}
+.naver:hover { filter: brightness(1.08); }
+.word-full { width: 100%; display: grid; gap: 4px; justify-items: center; text-align: center; animation: pop .2s ease-out; }
+.word-full .word-head { flex-wrap: wrap; justify-content: center; }
+.dots { display: flex; gap: 6px; }
+.dots span { width: 9px; height: 9px; border-radius: 50%; background: #e5dccb; border: 2px solid var(--wood); }
+.dots span.on { background: var(--sun); }
+.harvest-icon.pop { animation: bounce .6s ease-out; }
+@keyframes bounce { 0% { transform: scale(.3) rotate(-20deg); } 60% { transform: scale(1.2) rotate(6deg); } 100% { transform: scale(1); } }
+.shop-zone h4, .panel-body h4 { margin: 14px 0 6px; font-size: 15px; }
+.shop-row .btn-buy + .btn-buy { margin-left: -4px; }
+.animal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.animal-chip { display: flex; flex-direction: column; align-items: center; background: #fff; border: 2px solid var(--wood); border-radius: 10px; padding: 6px; }
+.animal-chip span { font-size: 28px; }
+.badge { margin-left: 2px; }
+
+/* Màn nhảy: nút cảm ứng to, bán trong suốt */
+.jump-hud .hud-chip { font-size: 15px; }
+.pad { position: absolute; z-index: 10; bottom: max(18px, env(safe-area-inset-bottom)); display: flex; gap: 12px; touch-action: none; }
+.pad-left { left: 18px; }
+.pad-right { right: 18px; }
+.pad-btn {
+  width: 76px; height: 76px; border-radius: 50%; font-size: 30px; font-weight: 900; color: var(--ink);
+  background: rgb(255 255 255 / 0.55); border: 3px solid rgb(59 42 26 / 0.6); box-shadow: 0 4px 0 rgb(59 42 26 / 0.5);
+  user-select: none; -webkit-user-select: none; touch-action: none;
+}
+.pad-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(59 42 26 / 0.5); background: rgb(255 255 255 / 0.8); }
+.pad-btn.jump { width: 92px; height: 92px; background: rgb(255 212 59 / 0.75); }
+@media (hover: hover) and (pointer: fine) { .pad { opacity: 0.35; } }   /* máy tính dùng bàn phím → làm mờ nút */
+
+/* ---------- Câu hỏi hồi sinh (Đồi Chữ) ---------- */
+.revive-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 12px;
+  background: rgba(40, 30, 60, .55); animation: fade-in .2s ease-out; }
+.revive { width: min(860px, 100%); max-height: 100%; overflow: auto; background: #fffaf0; border: 4px solid #2d2440;
+  border-radius: 24px; padding: 18px 20px 20px; box-shadow: 0 8px 0 #2d2440; text-align: center; animation: pop-in .25s ease-out; }
+.revive-title { margin: 0; font-size: clamp(24px, 5vw, 40px); color: #ff6fa5; -webkit-text-stroke: 1.5px #7a2050; letter-spacing: .5px; }
+.revive-sub { color: #6b6488; font-weight: 700; margin: 4px 0 10px; font-size: clamp(13px, 2.6vw, 18px); }
+.revive-tags { display: flex; gap: 10px; justify-content: center; margin-bottom: 10px; }
+.revive-tags .tag { border: 3px solid #2d2440; border-radius: 12px; padding: 4px 14px; font-weight: 800; letter-spacing: 1px; background: #fff; }
+.revive-tags .tag.grammar { background: #ffe3ef; }
+.revive-tags .tag.vocab { background: #dff5ff; }
+.revive-timer { position: relative; height: 26px; border: 3px solid #2d2440; border-radius: 14px; background: #fff; overflow: hidden; margin: 0 4px 14px; }
+.revive-timer div { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #4cd964, #ffd23f); transition: width 1s linear; }
+.revive-timer span { position: relative; font-weight: 800; font-size: 14px; line-height: 20px; color: #2d2440; }
+.revive-q { font-size: clamp(22px, 4.6vw, 36px); font-weight: 800; color: #2d2440; line-height: 1.5; word-break: keep-all; }
+.revive-q .blank { display: inline-block; min-width: 3.2em; margin: 0 2px; border-bottom: 4px solid #2d2440; color: transparent; }
+.revive-q .blank.filled { color: #1f9d55; border-color: #1f9d55; }
+.revive-vi { color: #6b6488; margin: 4px 0 12px; font-size: clamp(14px, 2.8vw, 18px); }
+.revive-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.revive-opt { display: flex; align-items: center; gap: 12px; text-align: left; font: inherit; font-size: clamp(18px, 3.6vw, 28px); font-weight: 800;
+  color: #2d2440; background: #fff; border: 3px solid #2d2440; border-radius: 18px; padding: 12px 14px; box-shadow: 0 5px 0 #2d2440; cursor: pointer; }
+.revive-opt:hover:not(:disabled) { outline: 4px solid #4ab8ff; }
+.revive-opt:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #2d2440; }
+.revive-opt .num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; font-size: 16px; background: #fff4cc; border: 3px solid #2d2440; border-radius: 9px; }
+.revive-opt.right { background: #d7f8d9; outline: 4px solid #1f9d55; }
+.revive-opt.wrong { background: #ffd9d9; outline: 4px solid #e0464a; }
+.revive-opt.dim { opacity: .45; }
+.revive-note { margin-top: 14px; font-weight: 700; font-size: clamp(14px, 2.8vw, 18px); padding: 8px 12px; border-radius: 12px; }
+.revive-note.ok { background: #e3f9e5; color: #156b3a; }
+.revive-note.bad { background: #ffe8e8; color: #9b2226; }
+@media (max-width: 520px) { .revive-opts { grid-template-columns: 1fr; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }

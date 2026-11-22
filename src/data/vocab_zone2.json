@@ -1,0 +1,23 @@
+{
+  "zone": 2,
+  "zoneName": "Đồng cỏ Trung cấp",
+  "source": "Điền từ vựng Khu 2 vào mảng topics (cùng định dạng file vocab_zone1.json)",
+  "tiers": {
+    "1": {
+      "name": "Cấp 1 · Cơ bản",
+      "desc": "Danh từ cơ bản, dễ nhớ",
+      "xpPerWord": 10
+    },
+    "2": {
+      "name": "Cấp 2 · Mở rộng",
+      "desc": "Từ mở rộng / động từ cơ bản",
+      "xpPerWord": 15
+    },
+    "3": {
+      "name": "Cấp 3 · Nâng cao",
+      "desc": "Cụm từ, động từ -하다, từ ghép",
+      "xpPerWord": 20
+    }
+  },
+  "topics": []
+}

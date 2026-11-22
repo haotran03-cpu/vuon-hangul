@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ALL_WORDS, getWord, type Word } from "../data/words";
 import { answer } from "../logic/actions";
 import { REVIEW_COINS } from "../logic/config";
+import { play } from "../logic/sfx";
 import { speakKorean } from "../logic/speak";
-import { Modal, SpeakButton } from "./common";
+import { Modal, NaverLink, SpeakButton } from "./common";
 
 type Kind = "ko2vi" | "vi2ko" | "listen";
 type Question = { word: Word; kind: Kind; options: string[]; answer: string };
@@ -24,30 +25,46 @@ function makeQuestion(word: Word, kind: Kind): Question {
   return { word, kind, options: shuffle([...wrong, answerText]), answer: answerText };
 }
 
-export function QuizModal({ wordIds, onClose }: { wordIds: string[]; onClose: () => void }) {
-  // Chốt danh sách câu hỏi một lần khi mở (tối đa 10 câu/lượt).
+type Props = {
+  wordIds: string[];
+  onClose: (correct: number, total: number) => void;
+  title?: string;               // vd "Cho 🐔 Gà ăn"
+  limit?: number;               // số câu tối đa (mặc định 10)
+  feed?: boolean;               // chế độ cho vật nuôi ăn (đổi lời kết)
+  passMark?: number;            // số câu đúng cần đạt (chế độ cho ăn)
+};
+
+export function QuizModal({ wordIds, onClose, title = "Ôn tập", limit = 10, feed, passMark = 0 }: Props) {
+  // Chốt danh sách câu hỏi một lần khi mở.
   const questions = useMemo(() => {
     const kinds: Kind[] = ["ko2vi", "listen", "vi2ko"];
-    return shuffle(wordIds).slice(0, 10).map((id, i) => makeQuestion(getWord(id), kinds[i % 3]));
-  }, [wordIds]);
+    return shuffle(wordIds).slice(0, limit).map((id, i) => makeQuestion(getWord(id), kinds[i % 3]));
+  }, [wordIds, limit]);
 
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const correctRef = useRef(0);
   const q = questions[i];
+  const finish = () => onClose(correctRef.current, questions.length);
 
   // Câu nghe và câu Hàn→Việt tự đọc từ khi hiện ra.
   useEffect(() => { if (q && q.kind !== "vi2ko") speakKorean(q.word.ko); }, [q]);
 
   if (!q) {
     const n = correctRef.current;
+    const passed = !feed || n >= passMark;
     return (
-      <Modal title="Kết quả ôn tập" onClose={onClose} footer={<button className="btn-primary full" onClick={onClose}>Xong</button>}>
+      <Modal title={feed ? title : "Kết quả ôn tập"} onClose={finish}
+        footer={<button className="btn-primary full" onClick={finish}>{feed ? (passed ? "Cho ăn 🍽️" : "Đành vậy…") : "Xong"}</button>}>
         <div className="harvest">
-          <div className="harvest-icon">{n === questions.length ? "🏆" : "🌿"}</div>
+          <div className="harvest-icon pop">{feed ? (passed ? "😋" : "🥺") : n === questions.length ? "🏆" : "🌿"}</div>
           <p className="meaning">Đúng {n}/{questions.length} câu</p>
-          <span className="tag yellow">+{n * REVIEW_COINS} 🪙</span>
-          <p className="muted center">Từ trả lời đúng lên hộp tiếp theo; từ sai quay về hộp 1 và sẽ hỏi lại sau 10 phút.</p>
+          {!feed && <span className="tag yellow">+{n * REVIEW_COINS} 🪙</span>}
+          <p className="muted center">
+            {feed
+              ? passed ? "Bé ăn no căng bụng rồi, chờ một lát để nhặt sản phẩm nhé!" : `Cần đúng ít nhất ${passMark} câu, bé vẫn còn đói. Thử lại nha!`
+              : "Từ trả lời đúng lên hộp tiếp theo; từ sai quay về hộp 1 và sẽ hỏi lại sau 10 phút."}
+          </p>
         </div>
       </Modal>
     );
@@ -57,8 +74,9 @@ export function QuizModal({ wordIds, onClose }: { wordIds: string[]; onClose: ()
     if (picked) return;
     const ok = opt === q.answer;
     setPicked(opt);
+    play(ok ? "correct" : "wrong");
     if (ok) correctRef.current++;
-    answer(q.word.id, ok);
+    answer(q.word.id, ok);                // chỉ tính Leitner nếu từ đã có trong Kho
     if (q.kind === "vi2ko") speakKorean(q.word.ko);
   }
 
@@ -68,7 +86,7 @@ export function QuizModal({ wordIds, onClose }: { wordIds: string[]; onClose: ()
     : <><div className="meaning">{q.word.vi}</div><p className="muted">Chọn từ tiếng Hàn đúng</p></>;
 
   return (
-    <Modal title={`Ôn tập ${i + 1}/${questions.length}`} onClose={onClose}
+    <Modal title={`${title} ${i + 1}/${questions.length}`} onClose={finish}
       footer={picked ? <button className="btn-primary full" onClick={() => { setI(i + 1); setPicked(null); }}>Tiếp →</button> : undefined}>
       <div className="progress"><span style={{ width: `${(i / questions.length) * 100}%` }} /></div>
       <div className="quiz-prompt">{prompt}</div>
@@ -82,9 +100,12 @@ export function QuizModal({ wordIds, onClose }: { wordIds: string[]; onClose: ()
       </div>
       {picked && (
         <div className="example">
-          <div><b className="ko">{q.word.ko}</b> [{q.word.rom}] = {q.word.vi}</div>
-          <div><span className="ko">{q.word.ex}</span> <SpeakButton text={q.word.ex} small /></div>
-          <div className="muted">{q.word.exVi}</div>
+          <div>
+            <b className="ko">{q.word.ko}</b> {q.word.pron && <span className="ko pron">[{q.word.pron}]</span>} {q.word.rom} = {q.word.vi}
+            {" "}<NaverLink ko={q.word.ko} />
+          </div>
+          {q.word.ex && <div><span className="ko">{q.word.ex}</span> <SpeakButton text={q.word.ex} small /></div>}
+          {q.word.exVi && <div className="muted">{q.word.exVi}</div>}
         </div>
       )}
     </Modal>
