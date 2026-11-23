@@ -13,6 +13,7 @@ export type Focus =
   | { kind: "gate"; zone: number }
   | { kind: "jump" }
   | { kind: "ranch" }
+  | { kind: "school" }
   | { kind: "animal"; id: string }
   | null;
 

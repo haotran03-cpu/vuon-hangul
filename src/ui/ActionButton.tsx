@@ -16,6 +16,7 @@ export function ActionButton({ focus, onAct }: { focus: Focus; onAct: (f: NonNul
     case "storage": icon = "📚"; label = "Kho Từ"; break;
     case "jump": icon = "⛰️"; label = "Đồi Chữ"; break;
     case "ranch": icon = "🐔"; label = "Mua vật nuôi"; break;
+    case "school": icon = "🏫"; label = "Vào học"; break;
     case "gate": icon = "🔓"; label = `Mở ${ZONE_PRICE[focus.zone]}`; break;
     case "animal": {
       const a = s.animals.find(x => x.id === focus.id);

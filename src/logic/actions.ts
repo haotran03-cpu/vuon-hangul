@@ -1,6 +1,7 @@
+import { LESSON_PASS } from "./practice";
 import { getPack, type Word } from "../data/words";
 import {
-  ANIMALS, FEED_PASS, GROW_MS, HARVEST_COINS, HARVEST_WORDS, PEN_CAPACITY, PRODUCTS, REVIEW_COINS,
+  ANIMALS, FEED_PASS, GROW_MS, HARVEST_COINS, HARVEST_WORDS, LESSON_CORRECT_COINS, LESSON_FIRST_PASS_COINS, PEN_CAPACITY, PRODUCTS, REVIEW_COINS,
   SEED_PRICE, XP, ZONE_PRICE, type AnimalType, type ProductType,
 } from "./config";
 import { bump, isStarterPlot, today, zoneOfPlot } from "./gameState";
@@ -169,10 +170,11 @@ export function unlockZone(zone: number): Result {
 }
 
 // Nhận thưởng sau màn nhảy + lưu kỷ lục.
-export function rewardJump(levelId: string, coins: number, correct: number) {
+export function rewardJump(levelId: string, coins: number, correct: number, finished: boolean) {
   const s = getState();
   setState({
     ...s,
+    jumpCleared: finished && !s.jumpCleared.includes(levelId) ? [...s.jumpCleared, levelId] : s.jumpCleared,
     coins: s.coins + coins,
     xp: s.xp + correct * XP.jumpCorrect,
     jumpBest: { ...s.jumpBest, [levelId]: Math.max(s.jumpBest[levelId] ?? 0, coins) },
@@ -190,4 +192,25 @@ export function claimQuest(questId: string): Result {
   const d = s.daily.date === today() ? s.daily : { date: today(), counts: {}, claimed: [] };
   setState({ ...s, coins: s.coins + quest.coins, xp: s.xp + XP.quest, daily: { ...d, claimed: [...d.claimed, questId] } });
   return { ok: true, msg: `Nhận ${quest.coins} 🪙 + ${XP.quest} XP từ "${quest.label}"!` };
+}
+
+// ---------- Trường học ----------
+// Bước 1: tính tỉ lệ đúng; bước 2: cộng coin cho từng câu đúng;
+// bước 3: lần đầu đạt ≥ 80% thì thưởng thêm và đánh dấu "đã qua bài"; bước 4: tính vào nhiệm vụ ngày.
+export function finishLesson(lessonId: string, correct: number, total: number) {
+  const s = getState();
+  const ratio = total ? correct / total : 0;
+  const prev = s.lessons[lessonId];
+  const pass = ratio >= LESSON_PASS;
+  const firstPass = pass && !prev?.passed;
+  const coins = correct * LESSON_CORRECT_COINS + (firstPass ? LESSON_FIRST_PASS_COINS : 0);
+  const xp = correct * XP.practice + (firstPass ? XP.lessonPass : 0);
+  setState({
+    ...s,
+    coins: s.coins + coins,
+    xp: s.xp + xp,
+    lessons: { ...s.lessons, [lessonId]: { best: Math.max(prev?.best ?? 0, ratio), passed: !!prev?.passed || pass } },
+    daily: pass ? bump(s, "lesson") : s.daily,
+  });
+  return { coins, xp, pass, firstPass, ratio };
 }

@@ -9,28 +9,44 @@ import { zoneOpen } from "../logic/plotStage";
 import { useGame } from "../logic/store";
 import { Modal } from "./common";
 
-// Bảng chọn màn ở Đồi Chữ: mỗi khu mở thêm một màn khó hơn.
+// Bảng chọn màn ở Đồi Chữ: mỗi khu có vài màn, màn sau mở khi về đích màn trước.
+// Bước 1: với mỗi màn, kiểm tra khu đã mở chưa (zoneOpen) và màn yêu cầu đã phá đảo chưa (jumpCleared).
+// Bước 2: liệt kê loại bẫy có trong màn để người chơi biết trước.
 export function JumpPicker({ onPlay, onClose }: { onPlay: (levelId: string) => void; onClose: () => void }) {
   const s = useGame();
+  const nameOf = (id?: string) => LEVELS.find(l => l.id === id)?.name ?? "";
   return (
     <Modal title="⛰️ Đồi Chữ" onClose={onClose}>
       <p className="muted center small">
-        Chạy, nhảy, nhặt coin. <b>Đội khối ?</b> từ bên dưới → hiện nghĩa tiếng Việt → nhặt <b>đúng chữ Hàn</b> để được 10 🪙.
-        Nhặt sai hoặc rơi xuống hố mất 1 ❤️. Chơi lại bao nhiêu lần cũng được!
+        Chạy, nhảy, nhặt coin. <b>Đội khối ?</b> → hiện nghĩa tiếng Việt → nhảy chạm <b>đúng chữ Hàn</b> được 10 🪙.
+        Coi chừng <b>gai</b> và <b>quái</b> — nhảy lên đầu quái để hạ nó (+2 🪙). Về đích để mở màn tiếp theo!
       </p>
       <div className="shop-list">
         {LEVELS.map(l => {
-          const open = zoneOpen(s, l.zone);
+          const zoneOk = zoneOpen(s, l.zone);
+          const prevOk = !l.requires || s.jumpCleared.includes(l.requires);
+          const open = zoneOk && prevOk;
+          const cleared = s.jumpCleared.includes(l.id);
+          const idx = LEVELS.filter(x => x.zone === l.zone).indexOf(l) + 1;
+          const traps = [
+            l.spikes?.length && "🔺 gai",
+            l.enemies?.some(e => e.kind === "slime") && "🟣 slime",
+            l.enemies?.some(e => e.kind === "bee") && "🐝 ong",
+            l.movers?.length && "🪵 bục trôi",
+          ].filter(Boolean).join(" · ");
           return (
             <div key={l.id} className={`shop-row ${open ? "" : "locked"}`}>
-              <span className="seed-emoji">{open ? (l.zone === 1 ? "🌄" : "☁️") : "🔒"}</span>
+              <span className="seed-emoji">{!open ? "🔒" : cleared ? "🏆" : l.zone === 1 ? "🌄" : "☁️"}</span>
               <div className="shop-info">
-                <b>Màn {l.zone} · {l.name}</b>
+                <b>{l.zone}-{idx} · {l.name}</b>
                 <span className="muted">
-                  {open
-                    ? `${l.blocks.length} câu hỏi · kỷ lục ${s.jumpBest[l.id] ?? 0} 🪙`
-                    : `Mở Khu ${l.zone} (${ZONE_PRICE[l.zone]} 🪙 ở cổng phía nam) để chơi`}
+                  {!zoneOk
+                    ? `Mở Khu ${l.zone} (${ZONE_PRICE[l.zone]} 🪙 ở cổng phía nam) để chơi`
+                    : !prevOk
+                      ? `Về đích màn "${nameOf(l.requires)}" để mở`
+                      : `${l.blocks.length} câu hỏi · kỷ lục ${s.jumpBest[l.id] ?? 0} 🪙`}
                 </span>
+                {open && traps && <span className="muted small">Bẫy: {traps}</span>}
               </div>
               <button className="btn-buy" disabled={!open} onClick={() => onPlay(l.id)}>▶ Chơi</button>
             </div>
@@ -81,20 +97,24 @@ export function JumpHud() {
   );
 }
 
-export function JumpResultModal({ result, onClose, onAgain }: { result: JumpResult; onClose: () => void; onAgain: () => void }) {
+export function JumpResultModal({ result, onClose, onAgain, onPlay }: { result: JumpResult; onClose: () => void; onAgain: () => void; onPlay: (levelId: string) => void }) {
   const level = LEVELS.find(l => l.id === result.levelId);
+  const next = LEVELS.find(l => l.requires === result.levelId);
   return (
     <Modal title={result.finished ? "🏁 Về đích!" : "Kết thúc màn"} onClose={onClose}
       footer={<>
         <button className="btn-secondary" onClick={onClose}>Về nông trại</button>
-        <button className="btn-primary" onClick={onAgain}>Chơi lại ↻</button>
+        {result.finished && next
+          ? <button className="btn-primary" onClick={() => onPlay(next.id)}>Màn tiếp ▶</button>
+          : <button className="btn-primary" onClick={onAgain}>Chơi lại ↻</button>}
       </>}>
       <div className="harvest">
-        <div className="harvest-icon pop">{result.finished ? "🏆" : result.coins > 0 ? "🍊" : "😵"}</div>
+        <div className="harvest-icon pop">{result.finished ? "🏆" : result.coins > 0 ? "🥑" : "😵"}</div>
         <b>{level?.name}</b>
         <p className="meaning">+{result.coins} 🪙</p>
         <span className="tag yellow">Nhặt đúng {result.correct}/{result.asked} chữ</span>
         {!result.finished && <p className="muted center small">Chưa về đích nhưng coin nhặt được vẫn là của bạn!</p>}
+        {result.finished && next && <span className="tag green">🔓 Đã mở màn mới: {next.name}</span>}
       </div>
     </Modal>
   );
@@ -147,7 +167,7 @@ function ReviveQuiz() {
     const ok = i === state.q.answer;
     play(ok ? "correct" : "wrong");
     if (ok) speakKorean(state.q.speak);
-    setTimeout(() => { setState(null); EventBus.emit("jump:revived", ok); }, ok ? 1800 : 2600);
+    setTimeout(() => { setState(null); EventBus.emit("jump:revived", ok); }, ok ? 1800 : 4200); // sai: để lâu hơn cho kịp đọc giải thích
   };
 
   // Đồng hồ đếm ngược (dừng khi đã chọn).
@@ -193,7 +213,8 @@ function ReviveQuiz() {
         </div>
         {chosen !== null && (
           <div className={`revive-note ${chosen === q.answer ? "ok" : "bad"}`}>
-            {chosen === q.answer ? "💖 Chính xác! Hồi sinh…" : chosen === -1 ? "⏰ Hết giờ!" : "💔 Chưa đúng!"} {q.note}
+            {chosen === q.answer ? "💖 Chính xác! Hồi sinh…" : chosen === -1 ? "⏰ Hết giờ!" : `💔 Sai: ${q.why[chosen]}`}
+            <div className="small">✔ Đáp án: <b className="ko">{q.opts[q.answer]}</b> — {q.note}</div>
           </div>
         )}
       </div>

@@ -2,6 +2,8 @@
 
 Web game pixel: đi lại trên nông trại, **gieo hạt (9 loại cây) → 30–90 giây → thu hoạch ra 3 từ tiếng Hàn**, rồi ôn trong **Kho Từ** theo hệ **Leitner 7 hộp**. Mỗi từ có phát âm chuẩn (cách đọc thực tế), câu ví dụ và nút mở **từ điển Naver**. Có đăng nhập (Supabase) để lưu tiến độ lên mạng, hoặc chơi thử ở chế độ khách.
 
+**🏫 Trường học** (góc trên bên phải bản đồ): 6 lớp theo bộ giáo trình *Tiếng Hàn Tổng Hợp dành cho người Việt Nam*: Lớp 1 Sơ cấp 1 (kèm Bài 0 Bảng chữ Hangul) · Lớp 2 Sơ cấp 2 · Lớp 3–4 Trung cấp · Lớp 5–6 Cao cấp. Mỗi lớp 15 bài bám chủ đề + ngữ pháp của sách (giải thích, ví dụ, bài tập do game tự soạn), phần Luyện thêm (phát âm, hội thoại, đọc, nghe, nói qua micro) và bài Kiểm tra cuối quyển. Chọn sai luôn có giải thích. Nội dung từng quyển: `src/data/books/book1.ts` … `book6.ts`; xếp lớp: `src/data/curriculum.ts`.
+
 Tính năng khác: **chuồng trại** (gà/cừu/bò — cho ăn bằng câu đố 3 câu, đúng ≥2 thì ra trứng/len/sữa để bán), **nhiệm vụ hằng ngày** + cấp độ XP, ngày/đêm, âm thanh (tắt ở nút 🔊), **mini-game Đồi Chữ** (chạy nhảy kiểu Mario: đội khối ? → hiện nghĩa tiếng Việt → nhảy chạm đúng chữ Hangul; mất hết tim thì trả lời 1 câu ngữ pháp/từ vựng tiếng Hàn để hồi sinh, tối đa 2 lần — câu ngữ pháp nằm trong `src/data/grammar.ts`), mở **Khu 2** bằng 500 coin ở cổng phía nam.
 
 ## Chạy trên máy (VS Code)

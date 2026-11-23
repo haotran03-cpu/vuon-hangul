@@ -29,8 +29,20 @@ export function setMuted(m: boolean) {
   localStorage.setItem(MUTE_KEY, m ? "1" : "0");
 }
 
+// Độ to hiệu ứng (0–1), mặc định 40%: nhỏ hơn trước để giọng đọc tiếng Hàn nổi bật hơn.
+const LEVEL_KEY = "vuon-hangul-sfx-level";
+let level = Number(localStorage.getItem(LEVEL_KEY) ?? "0.4");
+export const sfxLevel = () => level;
+export function setSfxLevel(v: number) {
+  level = Math.max(0, Math.min(1, v));
+  localStorage.setItem(LEVEL_KEY, String(level));
+}
+
 export function play(name: SoundName, volume = 0.12) {
-  if (muted) return;
+  if (muted || level === 0) return;
+  // Đang đọc tiếng Hàn → hạ hiệu ứng xuống 1/4 để không át giọng đọc.
+  const speaking = typeof speechSynthesis !== "undefined" && speechSynthesis.speaking;
+  volume = volume * level * 2.5 * (speaking ? 0.25 : 1);
   try {
     // Trình duyệt chỉ cho phát âm thanh sau khi người dùng đã bấm/chạm vào trang.
     ctx ??= new AudioContext();

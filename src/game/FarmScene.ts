@@ -133,7 +133,7 @@ export class FarmScene extends Phaser.Scene {
   }
 
   private buildDecor() {
-    const trees = [[0.4, 0.2], [4.6, 0.1], [12, 0.4], [16.5, 0.9], [21.5, 0.6], [24.3, 3.8], [23.2, 10.2],
+    const trees = [[0.4, 0.2], [4.6, 0.1], [12, 0.4], [16.5, 0.9], [19.3, 0.2], [24.3, 3.8], [23.2, 10.2],
       [0.6, 15.6], [4.2, 17.4], [24.4, 16.2], [16.6, 11.6], [5.6, 15.2],
       // Khu 2
       [0.8, 21], [4.6, 23.6], [0.5, 26.4], [17.5, 21.2], [22, 23], [24.2, 26.6], [13, 29.6], [19, 29.4], [3.5, 29.6]];
@@ -181,7 +181,15 @@ export class FarmScene extends Phaser.Scene {
     this.sign(jx + 60, jy - 14, "⛰️ Đồi Chữ");
     this.addTarget({ kind: "jump" }, "jump", jx + 60, jy + 104, new Phaser.Geom.Rectangle(jx, jy + 30, 120, 60));
 
-    this.solids.push(house, stall);
+    // Trường học: học Bảng chữ, Ngữ pháp, Luyện nghe, Ghép câu.
+    const cx = 20.9 * TILE, cy = 1.4 * TILE;
+    const school = this.physics.add.staticImage(cx, cy, "school").setOrigin(0).refreshBody();
+    school.setDepth(cy + school.height);
+    this.sign(cx + 60, cy - 12, "🏫 Trường học");
+    this.add.text(cx + 60, cy + 70, "학교", { ...TEXT, fontSize: "11px", color: "#3b2a1a" }).setOrigin(0.5).setDepth(cy + school.height + 1);
+    this.addTarget({ kind: "school" }, "school", cx + 60, cy + school.height + 20, new Phaser.Geom.Rectangle(cx + 50, cy + 80, 22, 28));
+
+    this.solids.push(house, stall, school);
   }
 
   private buildField(zone: number) {

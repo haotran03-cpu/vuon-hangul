@@ -10,6 +10,8 @@ const POOL: Quest[] = [
   { id: "feed2", kind: "feed", label: "Cho vật nuôi ăn 2 lần", goal: 2, coins: 30 },
   { id: "collect3", kind: "collect", label: "Thu 3 sản phẩm chăn nuôi", goal: 3, coins: 35 },
   { id: "jump5", kind: "jump", label: "Nhặt đúng 5 chữ ở Đồi Chữ", goal: 5, coins: 40 },
+  { id: "lesson1", kind: "lesson", label: "Qua 1 bài ở Trường học", goal: 1, coins: 40 },
+  { id: "lesson2", kind: "lesson", label: "Qua 2 bài ở Trường học", goal: 2, coins: 60 },
 ];
 
 // Băm chuỗi ngày thành số để chọn nhiệm vụ cố định trong ngày.

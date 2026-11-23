@@ -7,7 +7,7 @@ import { speakKorean } from "../logic/speak";
 import { Modal, NaverLink, SpeakButton } from "./common";
 
 type Kind = "ko2vi" | "vi2ko" | "listen";
-type Question = { word: Word; kind: Kind; options: string[]; answer: string };
+type Question = { word: Word; kind: Kind; options: string[]; answer: string; from: Record<string, Word> }; // from: đáp án → từ gốc của nó
 
 const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
 
@@ -18,11 +18,21 @@ function makeQuestion(word: Word, kind: Kind): Question {
   const same = ALL_WORDS.filter(w => w.id !== word.id && w.pos === word.pos);
   const pool = shuffle(same.length >= 3 ? same : ALL_WORDS.filter(w => w.id !== word.id));
   const wrong: string[] = [];
+  const from: Record<string, Word> = { [answerText]: word };
   for (const w of pool) {
-    if (w[field] !== answerText && !wrong.includes(w[field])) wrong.push(w[field]);
+    if (w[field] !== answerText && !wrong.includes(w[field])) { wrong.push(w[field]); from[w[field]] = w; }
     if (wrong.length === 3) break;
   }
-  return { word, kind, options: shuffle([...wrong, answerText]), answer: answerText };
+  return { word, kind, options: shuffle([...wrong, answerText]), answer: answerText, from };
+}
+
+// Giải thích vì sao đáp án đã chọn sai: đáp án đó thực ra là của từ nào / nghĩa gì.
+function whyWrong(q: Question, picked: string) {
+  const w = q.from[picked];
+  if (!w) return "";
+  if (q.kind === "ko2vi") return `"${picked}" là nghĩa của từ ${w.ko} (${w.rom}), không phải ${q.word.ko}.`;
+  if (q.kind === "listen") return `Bạn chọn ${w.ko} (đọc ${w.rom}, nghĩa "${w.vi}") — còn từ vừa nghe đọc là ${q.word.rom}.`;
+  return `${w.ko} (${w.rom}) nghĩa là "${w.vi}", không phải "${q.word.vi}".`;
 }
 
 type Props = {
@@ -98,6 +108,11 @@ export function QuizModal({ wordIds, onClose, title = "Ôn tập", limit = 10, f
           </button>
         ))}
       </div>
+      {picked && (
+        <div className={`feedback ${picked === q.answer ? "ok" : "bad"}`}>
+          {picked === q.answer ? "✅ Chính xác!" : <>❌ Chưa đúng. {whyWrong(q, picked)}</>}
+        </div>
+      )}
       {picked && (
         <div className="example">
           <div>

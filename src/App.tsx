@@ -17,6 +17,9 @@ import { StorageModal } from "./ui/StorageModal";
 import { QuizModal } from "./ui/QuizModal";
 import { RanchModal } from "./ui/RanchModal";
 import { QuestsModal } from "./ui/QuestsModal";
+import { SchoolModal } from "./ui/SchoolModal";
+import { DEV_ENABLED, DevPanel } from "./ui/DevPanel";
+import { SoundModal } from "./ui/SoundModal";
 import { GateModal, JumpHud, JumpPicker, JumpResultModal } from "./ui/JumpUI";
 import { fmtTime, Modal } from "./ui/common";
 
@@ -29,6 +32,9 @@ type ModalState =
   | { type: "feed"; animalId: string; ids: string[] }
   | { type: "harvest"; plotId: number; packId: string; words: Word[]; coins: number; xp: number }
   | { type: "ranch" }
+  | { type: "school" }
+  | { type: "dev" }
+  | { type: "sound" }
   | { type: "quests" }
   | { type: "gate"; zone: number }
   | { type: "jumpPick" }
@@ -87,7 +93,7 @@ export default function App({ account, guest, canLogin, warning, onLogin, onLogo
   useEffect(() => {
     const onAction = (f: NonNullable<Focus>) => { if (modalRef.current.type === "none") act(f); };
     const onJumpEnd = (r: JumpResult) => {
-      rewardJump(r.levelId, r.coins, r.correct);
+      rewardJump(r.levelId, r.coins, r.correct, r.finished);
       setMode("farm");
       setModal({ type: "jumpResult", result: r });
     };
@@ -107,6 +113,7 @@ export default function App({ account, guest, canLogin, warning, onLogin, onLogo
       case "shop": return setModal({ type: "shop" });
       case "storage": return setModal({ type: "storage" });
       case "ranch": return setModal({ type: "ranch" });
+      case "school": return setModal({ type: "school" });
       case "jump": return setModal({ type: "jumpPick" });
       case "gate": return setModal({ type: "gate", zone: f.zone });
       case "animal": {
@@ -169,7 +176,8 @@ export default function App({ account, guest, canLogin, warning, onLogin, onLogo
 
       {mode === "jump" ? <JumpHud /> : <>
         <Hud account={account} onStorage={() => setModal({ type: "storage" })} onShop={() => setModal({ type: "shop" })}
-          onQuests={() => setModal({ type: "quests" })} onAccount={() => setModal({ type: "account" })} />
+          onQuests={() => setModal({ type: "quests" })} onAccount={() => setModal({ type: "account" })}
+          onDev={DEV_ENABLED ? () => setModal({ type: "dev" }) : undefined} onSound={() => setModal({ type: "sound" })} />
         {isNew && modal.type === "none" && (
           <div className="tip">👋 Đi bằng <b>phím mũi tên / WASD</b>, joystick, hoặc chạm vào ô đất. Đến cạnh ô đất rồi bấm <b>nút vàng</b> (hoặc Space) để gieo hạt. Mỗi lần thu hoạch mở <b>3 từ mới</b>!</div>
         )}
@@ -182,6 +190,9 @@ export default function App({ account, guest, canLogin, warning, onLogin, onLogo
       )}
       {modal.type === "shop" && <ShopModal onClose={close} toast={toast} />}
       {modal.type === "ranch" && <RanchModal onClose={close} toast={toast} />}
+      {modal.type === "school" && <SchoolModal onClose={close} />}
+      {modal.type === "dev" && <DevPanel onClose={close} toast={toast} />}
+      {modal.type === "sound" && <SoundModal onClose={close} />}
       {modal.type === "quests" && <QuestsModal onClose={close} toast={toast} />}
       {modal.type === "storage" && <StorageModal onClose={close} onReview={openReview} />}
       {modal.type === "review" && <QuizModal wordIds={modal.ids} onClose={close} />}
@@ -214,7 +225,7 @@ export default function App({ account, guest, canLogin, warning, onLogin, onLogo
       )}
       {modal.type === "jumpPick" && <JumpPicker onClose={close} onPlay={startJump} />}
       {modal.type === "jumpResult" && (
-        <JumpResultModal result={modal.result} onClose={close} onAgain={() => startJump(modal.result.levelId)} />
+        <JumpResultModal result={modal.result} onClose={close} onAgain={() => startJump(modal.result.levelId)} onPlay={startJump} />
       )}
       {modal.type === "levelUp" && (
         <Modal title="🎉 Lên cấp!" onClose={close} footer={<button className="btn-primary full" onClick={close}>Tuyệt!</button>}>

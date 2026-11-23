@@ -6,7 +6,7 @@ import { play } from "../logic/sfx";
 import { speakKorean } from "../logic/speak";
 import { getState } from "../logic/store";
 import { EventBus, jumpState, jumpPad, type JumpResult } from "./EventBus";
-import { getLevel, GROUND_Y, LEVEL_H, type Level } from "./levels";
+import { getLevel, GROUND_Y, LEVEL_H, SPIKE_W, type Level } from "./levels";
 
 const GRAVITY = 1500;
 const RUN = 290;
@@ -43,6 +43,12 @@ export class JumpScene extends Phaser.Scene {
   private deaths = 0;
   private coinGroup!: Phaser.Physics.Arcade.Group;
   private flag!: Phaser.Types.Physics.Arcade.ImageWithStaticBody;
+  // Bẫy
+  private spikes!: Phaser.Physics.Arcade.StaticGroup;
+  private enemies!: Phaser.Physics.Arcade.Group;
+  private movers!: Phaser.Physics.Arcade.Group;
+  private riding: Phaser.Physics.Arcade.Image | null = null; // bục trôi đang đứng lên
+  private knock = 0;          // ms bị đẩy lùi sau khi trúng bẫy (tạm khoá điều khiển ngang)
 
   constructor() { super("Jump"); }
 
@@ -55,6 +61,8 @@ export class JumpScene extends Phaser.Scene {
     this.ended = false;
     this.reviving = false;
     this.deaths = 0;
+    this.knock = 0;
+    this.riding = null;
     this.lastSafeX = 120;
     this.pool = this.wordPool();
   }
@@ -85,6 +93,7 @@ export class JumpScene extends Phaser.Scene {
     this.buildPlatforms();
     this.buildBlocks();
     this.buildCoinsAndFlag();
+    this.buildTraps();
 
     this.player = this.physics.add.sprite(120, GROUND_Y - 40, "jp-avocado");
     this.player.setCollideWorldBounds(true).setDepth(50);
@@ -98,6 +107,13 @@ export class JumpScene extends Phaser.Scene {
       this.emitHud();
     });
     this.physics.add.overlap(this.player, this.flag, () => this.finish(true));
+    // Đứng trên bục trôi → nhớ lại bục đó để khung hình sau chở nhân vật đi theo.
+    this.physics.add.collider(this.player, this.movers, (_p, m) => {
+      if ((this.player.body as Phaser.Physics.Arcade.Body).touching.down) this.riding = m as Phaser.Physics.Arcade.Image;
+    });
+    this.physics.add.collider(this.enemies, this.solids);
+    this.physics.add.overlap(this.player, this.spikes, s => this.hurtBy((s as Phaser.GameObjects.Image).x));
+    this.physics.add.overlap(this.player, this.enemies, (_p, e) => this.touchEnemy(e as Phaser.Physics.Arcade.Sprite));
 
     const cam = this.cameras.main;
     cam.setBounds(0, 0, width, LEVEL_H).startFollow(this.player, true, 0.15, 0.1).setDeadzone(80, 200);
@@ -165,6 +181,33 @@ export class JumpScene extends Phaser.Scene {
     g.fillStyle(0xff8a8a, 0.75).fillCircle(15, 32, 3.5).fillCircle(39, 32, 3.5); // má hồng
     g.lineStyle(2.5, 0x2f4a12).beginPath().arc(27, 31, 3.5, 0.2, Math.PI - 0.2).strokePath(); // miệng cười
     g.generateTexture("jp-avocado", 54, 66); g.clear();
+
+    // Chông gai: tam giác thép viền đen, mũi đỏ cảnh báo, đế gỗ tối — cao 36px cho dễ thấy.
+    g.fillStyle(0x2b2230).fillRect(0, 30, SPIKE_W, 6);
+    g.fillStyle(0x2b2230).fillTriangle(0, 32, SPIKE_W / 2, 0, SPIKE_W, 32);
+    g.fillStyle(0x9aa3b8).fillTriangle(3, 31, SPIKE_W / 2, 5, SPIKE_W - 3, 31);
+    g.fillStyle(0xdfe5f2).fillTriangle(SPIKE_W / 2 - 3, 12, SPIKE_W / 2, 5, SPIKE_W / 2, 28);
+    g.fillStyle(0xe0464a).fillTriangle(SPIKE_W / 2 - 4, 12, SPIKE_W / 2, 3, SPIKE_W / 2 + 4, 12);
+    g.generateTexture("jp-spike", SPIKE_W, 36); g.clear();
+
+    // Slime tím: thạch tròn dẹt, mắt cau có.
+    g.fillStyle(0x4a2366).fillEllipse(23, 22, 46, 30).fillRect(0, 22, 46, 12);
+    g.fillStyle(0x9b59d0).fillEllipse(23, 21, 40, 26).fillRect(3, 21, 40, 10);
+    g.fillStyle(0xc493ea).fillEllipse(15, 13, 12, 6);
+    g.fillStyle(0xffffff).fillCircle(16, 20, 5).fillCircle(30, 20, 5);
+    g.fillStyle(0x222222).fillCircle(17, 21, 2.5).fillCircle(31, 21, 2.5);
+    g.lineStyle(2.5, 0x2a1238).lineBetween(11, 13, 20, 16).lineBetween(35, 13, 26, 16);
+    g.generateTexture("jp-slime", 46, 36); g.clear();
+
+    // Ong: thân vàng sọc đen, cánh trắng mờ, kim nhọn.
+    g.fillStyle(0xffffff, 0.75).fillEllipse(18, 7, 16, 12).fillEllipse(28, 6, 14, 11);
+    g.fillStyle(0x3b2a00).fillEllipse(22, 22, 36, 26);
+    g.fillStyle(0xffc928).fillEllipse(22, 22, 32, 22);
+    g.fillStyle(0x3b2a00).fillRect(17, 12, 5, 20).fillRect(27, 12, 5, 20);
+    g.fillTriangle(4, 20, 4, 26, 0, 23);
+    g.fillStyle(0xffffff).fillCircle(36, 19, 4);
+    g.fillStyle(0x222222).fillCircle(37, 19, 2);
+    g.generateTexture("jp-bee", 44, 36); g.clear();
 
     // Đồng xu có ngôi sao.
     g.fillStyle(0xd99a00).fillCircle(15, 15, 15);
@@ -274,6 +317,108 @@ export class JumpScene extends Phaser.Scene {
     }
   }
 
+  // ---------- Bẫy: chông gai, quái đi tuần, bục gỗ di động ----------
+  private buildTraps() {
+    this.spikes = this.physics.add.staticGroup();
+    for (const sp of this.level.spikes ?? []) {
+      for (let i = 0; i < sp.n; i++) {
+        const img = this.spikes.create(sp.x + i * SPIKE_W + SPIKE_W / 2, GROUND_Y + 2, "jp-spike") as Phaser.Physics.Arcade.Image;
+        img.setOrigin(0.5, 1).setDepth(12).refreshBody();
+        // Hộp va chạm nhỏ hơn hình một chút → chỉ chạm mũi gai mới tính, đỡ "oan".
+        (img.body as Phaser.Physics.Arcade.StaticBody).setSize(SPIKE_W - 10, 20).setOffset(5, 14);
+      }
+    }
+
+    this.enemies = this.physics.add.group();
+    for (const e of this.level.enemies ?? []) {
+      const bee = e.kind === "bee";
+      const y = bee ? e.y ?? 470 : GROUND_Y - 20;
+      const m = this.enemies.create(e.x, y, bee ? "jp-bee" : "jp-slime") as Phaser.Physics.Arcade.Sprite;
+      const body = m.body as Phaser.Physics.Arcade.Body;
+      m.setDepth(45).setData({ x0: e.x, x1: e.x + e.range, y0: y, bee, dead: false });
+      body.setAllowGravity(!bee).setSize(bee ? 34 : 38, bee ? 26 : 26).setOffset(bee ? 5 : 4, bee ? 6 : 8);
+      body.setVelocityX(bee ? 90 : 60);
+      // Slime nhún nhảy, ong vỗ cánh: chỉ đổi scale hình, không đổi hộp va chạm.
+      this.tweens.add({ targets: m, scaleY: bee ? 1 : 0.88, scaleX: bee ? 1.06 : 1.08, duration: bee ? 90 : 320, yoyo: true, repeat: -1 });
+    }
+
+    this.movers = this.physics.add.group({ allowGravity: false, immovable: true });
+    for (const mv of this.level.movers ?? []) {
+      const key = `jp-plank-${mv.n}`;
+      if (!this.textures.exists(key)) {
+        const g = this.make.graphics({}, false), w = mv.n * BRICK;
+        g.fillStyle(0x6b3f1d).fillRoundedRect(0, 0, w, 26, 8);
+        g.fillStyle(0xb7773c).fillRoundedRect(0, 0, w, 20, 8);
+        g.fillStyle(0xd59a5a).fillRect(8, 4, w - 16, 4);
+        g.fillStyle(0x6b3f1d);
+        for (let x = BRICK; x < w; x += BRICK) g.fillRect(x - 1, 2, 3, 18);
+        g.fillCircle(10, 13, 3).fillCircle(w - 10, 13, 3);
+        g.generateTexture(key, w, 26); g.destroy();
+      }
+      const plank = this.movers.create(mv.x, mv.y, key) as Phaser.Physics.Arcade.Image;
+      plank.setOrigin(0, 0.5).setDepth(20).setData({ x0: mv.x, x1: mv.x + mv.dx, speed: mv.speed });
+      const body = plank.body as Phaser.Physics.Arcade.Body;
+      body.setSize(mv.n * BRICK, 22).setOffset(0, 0);
+      body.pushable = false;
+      body.setVelocityX(mv.speed);
+    }
+  }
+
+  // Quái & bục: quay đầu khi tới mép đường tuần tra. Gọi mỗi khung hình.
+  private updateTraps() {
+    for (const o of this.movers.getChildren() as Phaser.Physics.Arcade.Image[]) {
+      const b = o.body as Phaser.Physics.Arcade.Body, sp = o.getData("speed") as number;
+      o.setData("dx", o.x - (o.getData("px") ?? o.x)); // quãng bục đi được từ khung hình trước
+      o.setData("px", o.x);
+      if (o.x >= o.getData("x1")) b.setVelocityX(-sp);
+      else if (o.x <= o.getData("x0")) b.setVelocityX(sp);
+    }
+    for (const m of this.enemies.getChildren() as Phaser.Physics.Arcade.Sprite[]) {
+      if (m.getData("dead")) continue;
+      const b = m.body as Phaser.Physics.Arcade.Body, bee = m.getData("bee") as boolean, sp = bee ? 90 : 60;
+      if (m.x >= m.getData("x1") || b.blocked.right) b.setVelocityX(-sp);
+      else if (m.x <= m.getData("x0") || b.blocked.left) b.setVelocityX(sp);
+      m.setFlipX(b.velocity.x < 0);
+      // Ong bay lượn sóng lên xuống quanh độ cao gốc.
+      if (bee) b.setVelocityY((m.getData("y0") - m.y) * 3 + Math.cos(this.time.now / 260) * 60);
+    }
+  }
+
+  // Chạm quái: rơi từ trên xuống đầu nó → hạ được (+2 coin, bật lên); chạm ngang → mất tim.
+  private touchEnemy(m: Phaser.Physics.Arcade.Sprite) {
+    if (m.getData("dead") || this.ended) return;
+    const pb = this.player.body as Phaser.Physics.Arcade.Body, mb = m.body as Phaser.Physics.Arcade.Body;
+    if (pb.velocity.y > 40 && pb.bottom <= mb.top + 18) {
+      m.setData("dead", true);
+      mb.enable = false;
+      this.tweens.killTweensOf(m);
+      this.tweens.add({ targets: m, scaleY: 0.2, scaleX: 1.4, alpha: 0, y: m.y + 10, duration: 260, onComplete: () => m.destroy() });
+      pb.setVelocityY(-560);
+      this.coins += 2;
+      play("bump", 0.08);
+      this.float(m.x, m.y - 40, "+2 🪙", "#ffcc33");
+      this.emitHud();
+    } else {
+      this.hurtBy(m.x);
+    }
+  }
+
+  // Trúng bẫy: mất 1 tim và bị đẩy bật ra xa vật gây sát thương.
+  private hurtBy(fromX: number) {
+    if (this.invulnerable > 0 || this.ended || this.reviving) return;
+    this.hurt();
+    if (this.hearts <= 0) return;
+    const dir = this.player.x < fromX ? -1 : 1;
+    (this.player.body as Phaser.Physics.Arcade.Body).setVelocity(dir * 280, -420);
+    this.knock = 280;
+    play("wrong", 0.06);
+  }
+
+  // Vị trí x có nằm trên/gần chông gai không (để không hồi sinh hay thả chữ ngay trên gai).
+  private nearSpike(px: number, pad = 40) {
+    return (this.level.spikes ?? []).some(sp => px > sp.x - pad && px < sp.x + sp.n * SPIKE_W + pad);
+  }
+
   private buildBlocks() {
     for (const p of this.level.blocks) {
       const b = this.blocks.create(p.x, p.y, "jp-qblock") as Phaser.Types.Physics.Arcade.ImageWithStaticBody;
@@ -348,7 +493,8 @@ export class JumpScene extends Phaser.Scene {
     // Có đất bên dưới, và không trùng gạch / khối ? phía trên (để chữ lơ lửng không bị che, nhảy chạm được).
     const clearAbove = (px: number) =>
       !this.level.platforms.some(p => px > p.x - 70 && px < p.x + p.n * BRICK + 70) &&
-      !this.level.blocks.some(b => Math.abs(px - b.x) < 80);
+      !this.level.blocks.some(b => Math.abs(px - b.x) < 80) &&
+      !this.nearSpike(px);
     const onGround = (px: number) => this.level.ground.some(([a, b]) => px > a + 40 && px < b - 40) && clearAbove(px);
     const out: number[] = [];
     for (let px = x; out.length < n && px < this.level.width - 80; px += 30) {
@@ -382,7 +528,8 @@ export class JumpScene extends Phaser.Scene {
       this.burst(x, y);
     } else {
       play("wrong");
-      this.float(x, y - 40, `✗ ${answer.vi} là ${answer.ko}`, "#ff8a80");
+      // Giải thích vì sao sai: chữ vừa chạm nghĩa là gì, và chữ đúng là chữ nào.
+      this.speech(this.player.x, this.player.y - 120, `✗ ${opt.word.ko} nghĩa là "${opt.word.vi}"\n✔ "${answer.vi}" là ${answer.ko}`, 3800);
       this.hurt();
     }
     this.clearQuestion();
@@ -506,7 +653,12 @@ export class JumpScene extends Phaser.Scene {
     const jumpPressed = Phaser.Input.Keyboard.JustDown(k.space) || Phaser.Input.Keyboard.JustDown(k.up) || Phaser.Input.Keyboard.JustDown(k.w) || (jumpPad.jump && !this.padWasDown);
     this.padWasDown = jumpPad.jump;
 
-    body.setVelocityX(left === right ? 0 : left ? -RUN : RUN);
+    this.updateTraps();
+    // Chở theo bục trôi: cộng quãng bục vừa đi kể từ khung hình trước vào vị trí nhân vật.
+    if (this.riding?.active) this.player.x += this.riding.getData("dx") as number;
+    this.riding = null;
+    if (this.knock > 0) this.knock -= delta;                  // đang bị đẩy lùi: chưa điều khiển ngang
+    else body.setVelocityX(left === right ? 0 : left ? -RUN : RUN);
     if (left !== right) this.player.setFlipX(left);
 
     // "Coyote time": vừa rời mép đất 0,1 giây vẫn nhảy được; "jump buffer": bấm nhảy hơi sớm vẫn tính.
@@ -525,7 +677,7 @@ export class JumpScene extends Phaser.Scene {
       ? (left !== right ? Math.sin(this.time.now / 70) * 8 : 0)
       : Phaser.Math.Clamp(body.velocity.x / 30, -10, 10));
 
-    if (onFloor && this.level.ground.some(([a, b]) => this.player.x > a + 30 && this.player.x < b - 30)) this.lastSafeX = this.player.x;
+    if (onFloor && !this.nearSpike(this.player.x, 60) && this.level.ground.some(([a, b]) => this.player.x > a + 30 && this.player.x < b - 30)) this.lastSafeX = this.player.x;
     this.invulnerable = Math.max(0, this.invulnerable - delta);
 
     // Rơi xuống hố → mất tim, quay lại chỗ đứng an toàn gần nhất.

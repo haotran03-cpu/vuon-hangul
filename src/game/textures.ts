@@ -384,6 +384,23 @@ export function makeTextures(scene: Phaser.Scene) {
     rect(20, 16, 4, 4, "k"); rect(21, 17, 2, 2, "u");
   });
 
+  // Trường học: mái xanh dương, tháp chuông có cờ, đồng hồ, bảng tên, cửa đôi và 4 cửa sổ.
+  draw(scene, "school", 40, 36, rect => {
+    rect(18, 0, 1, 6, "k"); rect(19, 0, 5, 3, "r");                // cờ
+    rect(15, 5, 10, 8, "k"); rect(16, 6, 8, 7, "c");               // tháp chuông
+    rect(18, 7, 4, 4, "k"); rect(19, 8, 2, 2, "y");                // chuông
+    for (let i = 0; i < 8; i++) {                                   // mái
+      rect(12 - i, 12 + i, 16 + 2 * i, 1, "k");
+      if (i > 0) rect(13 - i, 12 + i, 14 + 2 * i, 1, i % 3 === 0 ? "B" : "b");
+    }
+    rect(2, 19, 36, 2, "k");
+    rect(3, 21, 34, 15, "k"); rect(4, 21, 32, 14, "c");           // tường
+    rect(14, 22, 12, 4, "k"); rect(15, 23, 10, 2, "y");            // bảng tên
+    rect(17, 27, 6, 9, "k"); rect(18, 28, 2, 8, "w"); rect(20, 28, 2, 8, "w"); // cửa đôi
+    for (const x of [6, 10, 27, 31]) { rect(x, 24, 4, 5, "k"); rect(x + 1, 25, 2, 3, "u"); }
+    rect(3, 35, 34, 1, "W");
+  });
+
   // Quầy Shop Hạt: mái sọc đỏ trắng, quầy gỗ bày nông sản.
   draw(scene, "stall", 32, 22, rect => {
     rect(1, 0, 30, 6, "k");

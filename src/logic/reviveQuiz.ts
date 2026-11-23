@@ -1,5 +1,5 @@
-import { GRAMMAR } from "../data/grammar";
 import { ALL_WORDS, getWord, type Word } from "../data/words";
+import { randomGrammarQuestion } from "./practice";
 
 // Một câu hỏi hồi sinh đã sẵn sàng hiển thị (đáp án đã xáo trộn).
 export type ReviveQ = {
@@ -9,6 +9,7 @@ export type ReviveQ = {
   answer: number;               // vị trí đáp án đúng trong opts
   vi: string;                   // nghĩa tiếng Việt (gợi ý)
   note: string;                 // giải thích sau khi trả lời
+  why: string[];                // lý do từng đáp án sai
   speak: string;                // câu hoàn chỉnh để đọc to
 };
 
@@ -20,10 +21,8 @@ const shuffle = <T,>(a: T[]) => {
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
 function fromGrammar(): ReviveQ {
-  const g = pick(GRAMMAR);
-  const opts = shuffle(g.opts);
-  const [a, b] = g.q.split("___") as [string, string];
-  return { kind: "grammar", parts: [a, b], opts, answer: opts.indexOf(g.opts[0]), vi: g.vi, note: g.note, speak: a + g.opts[0] + b };
+  const q = randomGrammarQuestion();
+  return { kind: "grammar", parts: q.blank!, opts: q.opts, answer: q.answer, vi: q.hint ?? "", note: q.note, why: q.why, speak: q.speak ?? "" };
 }
 
 // TỪ VỰNG: lấy câu ví dụ của một từ đã học, khoét đúng từ đó ra làm chỗ trống.
@@ -35,11 +34,16 @@ function fromVocab(wordIds: string[]): ReviveQ | null {
   // Đáp án nhiễu: ưu tiên cùng từ loại, không trùng chữ, không nằm sẵn trong câu.
   const pool = ALL_WORDS.filter(o => o.ko !== w.ko && !w.ex.includes(o.ko));
   const same = shuffle(pool.filter(o => o.pos === w.pos));
-  const others = [...same, ...shuffle(pool.filter(o => o.pos !== w.pos))].slice(0, 3).map(o => o.ko);
-  const opts = shuffle([w.ko, ...others]);
+  const others = [...same, ...shuffle(pool.filter(o => o.pos !== w.pos))].slice(0, 3);
+  const opts = shuffle([w.ko, ...others.map(o => o.ko)]);
+  // Lý do sai: nói rõ từ đã chọn nghĩa là gì, nên không hợp với câu.
+  const why = opts.map(o => {
+    const ow = others.find(x => x.ko === o);
+    return ow ? `${ow.ko} nghĩa là "${ow.vi}" — không hợp với nghĩa câu (cần "${w.vi}").` : "";
+  });
   return {
     kind: "vocab", parts: [w.ex.slice(0, i), w.ex.slice(i + w.ko.length)], opts, answer: opts.indexOf(w.ko),
-    vi: w.exVi ?? "", note: `${w.ko} = ${w.vi}`, speak: w.ex,
+    vi: w.exVi ?? "", note: `${w.ko} = ${w.vi}`, why, speak: w.ex,
   };
 }
 

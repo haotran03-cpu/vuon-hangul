@@ -56,7 +56,10 @@ export const PRODUCTS = {
 export type ProductType = keyof typeof PRODUCTS;
 
 // ---------- Cấp độ ----------
-export const XP = { review: 5, product: 10, jumpCorrect: 5, quest: 20 } as const;
+export const XP = { review: 5, product: 10, jumpCorrect: 5, quest: 20, lessonPass: 30, practice: 2 } as const;
+// Trường học: mỗi câu đúng +2 coin; lần đầu qua bài (≥ 80%) thưởng thêm 30 coin.
+export const LESSON_CORRECT_COINS = 2;
+export const LESSON_FIRST_PASS_COINS = 30;
 // Cấp n cần tổng XP = 50·n·(n−1): cấp 2 = 100, cấp 3 = 300, cấp 4 = 600…
 export const xpForLevel = (level: number) => 50 * level * (level - 1);
 export function levelFromXp(xp: number) {

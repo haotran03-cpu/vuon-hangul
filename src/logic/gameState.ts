@@ -10,7 +10,8 @@ export type Plot = { id: number; owned: boolean; crop: Crop | null };
 // readyAt = null → đang đói, cần cho ăn; readyAt > now → đang làm ra sản phẩm; ≤ now → nhặt được.
 export type Animal = { id: string; type: AnimalType; readyAt: number | null };
 
-export type QuestKind = "harvest" | "plant" | "review" | "feed" | "collect" | "jump";
+export type QuestKind = "harvest" | "plant" | "review" | "feed" | "collect" | "jump" | "lesson";
+export type LessonProgress = { best: number; passed: boolean }; // best = tỉ lệ đúng cao nhất (0–1)
 export type Daily = { date: string; counts: Partial<Record<QuestKind, number>>; claimed: string[] };
 
 export type SaveData = {
@@ -24,6 +25,8 @@ export type SaveData = {
   harvests: number;
   zones: number[];                    // các khu đã mở, vd [1, 2]
   jumpBest: Record<string, number>;   // levelId → số coin cao nhất ở màn nhảy
+  jumpCleared: string[];              // các màn đã về đích (mở màn kế tiếp)
+  lessons: Record<string, LessonProgress>; // tiến độ ở Trường học: h1…h5, g01…g12, listen-word, listen-sent, order
   animals: Animal[];
   products: Partial<Record<ProductType, number>>;
   daily: Daily;
@@ -56,6 +59,8 @@ export function newGame(now = Date.now()): SaveData {
     harvests: 0,
     zones: [1],
     jumpBest: {},
+    jumpCleared: [],
+    lessons: {},
     animals: [],
     products: {},
     daily: { date: today(now), counts: {}, claimed: [] },
@@ -76,6 +81,8 @@ export function migrate(raw: unknown): SaveData {
     plots: base.plots.map(p => s.plots?.[p.id] ?? p),
     zones: s.zones?.length ? [...s.zones] : [1],
     jumpBest: { ...(s.jumpBest ?? {}) },
+    jumpCleared: [...(s.jumpCleared ?? [])],
+    lessons: { ...(s.lessons ?? {}) },
     animals: [...(s.animals ?? [])],
     products: { ...(s.products ?? {}) },
     xp: s.xp ?? 0,
